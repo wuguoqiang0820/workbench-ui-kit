@@ -1,0 +1,33 @@
+{
+  "name": "@wgq/workbench-ui",
+  "version": "0.1.0",
+  "description": "Zero-dependency Light/Dark + DSH-bridged workbench UI tokens, responsive component CSS, and mechanical UI linter.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./workbench.css": "./workbench.css",
+    "./theme": "./lib/theme.js",
+    "./lint": "./lib/lint.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "workbench-ui-lint": "./bin/workbench-ui-lint.mjs",
+    "workbench-ui-sync": "./bin/workbench-ui-sync.mjs"
+  },
+  "files": [
+    "tokens.css",
+    "workbench.css",
+    "bin",
+    "lib",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lint:self": "node ./bin/workbench-ui-lint.mjs --css ./workbench.css --tokens ./tokens.css --prefix wb-"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

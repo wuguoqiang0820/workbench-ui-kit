@@ -1,0 +1,156 @@
+/* @wgq/workbench-ui · Design Tokens (Light / Dark + Automatic DSH Host Bridge)
+ *
+ * Single source of truth for both standalone web apps and DeepSeek Harness (DSH)
+ * plugins:
+ * - Inside DSH, `--wb-*` automatically inherits `--dsw-alias-*` tokens.
+ * - Outside DSH, `--wb-*` falls back cleanly to the built-in Light/Dark palette
+ *   (prefers-color-scheme + optional [data-theme="light"|"dark"] override).
+ */
+
+:root {
+  /* Raw Light Palette */
+  --wb-raw-bg: #f6f7f9;
+  --wb-raw-surface-1: #ffffff;
+  --wb-raw-surface-2: #eef1f6;
+  --wb-raw-input: #ffffff;
+  --wb-raw-border-1: rgba(15, 23, 42, 0.11);
+  --wb-raw-border-2: rgba(15, 23, 42, 0.2);
+  --wb-raw-border-3: rgba(15, 23, 42, 0.3);
+  --wb-raw-text-1: #181d27;
+  --wb-raw-text-2: #5c667a;
+  --wb-raw-text-3: #7b869c;
+  --wb-raw-brand: #2563eb;
+  --wb-raw-brand-hover: #1d4ed8;
+  --wb-raw-brand-fg: #ffffff;
+  --wb-raw-brand-soft: rgba(37, 99, 235, 0.13);
+  --wb-raw-ok: #16a34a;
+  --wb-raw-ok-soft: rgba(22, 163, 74, 0.13);
+  --wb-raw-warn: #d97706;
+  --wb-raw-warn-soft: rgba(217, 119, 6, 0.14);
+  --wb-raw-err: #dc2626;
+  --wb-raw-err-soft: rgba(220, 38, 38, 0.12);
+  --wb-raw-purple: #7c3aed;
+  --wb-raw-purple-soft: rgba(124, 58, 237, 0.13);
+  --wb-raw-hover: rgba(15, 23, 42, 0.045);
+  --wb-raw-hover-danger: rgba(220, 38, 38, 0.1);
+  --wb-raw-focus: rgba(37, 99, 235, 0.24);
+  --wb-raw-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07);
+  --wb-raw-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+  --wb-raw-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.22);
+
+  /* High-contrast Dark Terminal Surface (constant across light/dark modes) */
+  --wb-term-bg: #0d1117;
+  --wb-term-bar: #161b22;
+  --wb-term-border: rgba(148, 163, 184, 0.22);
+  --wb-term-fg: #dbe7f3;
+  --wb-term-muted: #94a3b8;
+  --wb-term-dot-r: #f87171;
+  --wb-term-dot-y: #fbbf24;
+  --wb-term-dot-g: #34d399;
+
+  /* Semantic Bridged Tokens (prefer DSH host tokens when present) */
+  --wb-bg: var(--dsw-alias-bg-base, var(--wb-raw-bg));
+  --wb-surface-1: var(--dsw-alias-bg-layer-1, var(--wb-raw-surface-1));
+  --wb-surface-2: var(--dsw-alias-bg-layer-2, var(--wb-raw-surface-2));
+  --wb-card-bg: var(--dsw-alias-settings-card-fill, var(--wb-surface-1));
+  --wb-card-border: var(--dsw-alias-settings-card-stroke, var(--wb-border-1));
+  --wb-input-bg: var(--dsw-alias-bg-base, var(--wb-raw-input));
+  --wb-border-1: var(--dsw-alias-border-l1, var(--wb-raw-border-1));
+  --wb-border-2: var(--dsw-alias-border-l2, var(--wb-raw-border-2));
+  --wb-border-3: var(--dsw-alias-border-l3, var(--wb-raw-border-3));
+  --wb-text-1: var(--dsw-alias-label-primary, var(--wb-raw-text-1));
+  --wb-text-2: var(--dsw-alias-label-secondary, var(--wb-raw-text-2));
+  --wb-text-3: var(--dsw-alias-label-tertiary, var(--wb-raw-text-3));
+  --wb-brand: var(--dsw-alias-brand-primary, var(--wb-raw-brand));
+  --wb-btn-primary: var(--dsw-alias-button-primary-fill, var(--wb-brand));
+  --wb-btn-primary-hover: var(--dsw-alias-button-primary-hover, var(--wb-raw-brand-hover));
+  --wb-btn-primary-fg: var(--dsw-alias-label-primary-foreground, var(--wb-raw-brand-fg));
+  --wb-brand-soft: var(--wb-raw-brand-soft);
+  --wb-ok: var(--dsw-alias-state-success-primary, var(--wb-raw-ok));
+  --wb-ok-soft: var(--wb-raw-ok-soft);
+  --wb-warn: var(--dsw-alias-state-warn-primary, var(--wb-raw-warn));
+  --wb-warn-soft: var(--wb-raw-warn-soft);
+  --wb-err: var(--dsw-alias-state-error-primary, var(--wb-raw-err));
+  --wb-err-soft: var(--wb-raw-err-soft);
+  --wb-purple: var(--wb-raw-purple);
+  --wb-purple-soft: var(--wb-raw-purple-soft);
+  --wb-hover: var(--dsw-alias-interactive-bg-hover, var(--wb-raw-hover));
+  --wb-hover-danger: var(--dsw-alias-interactive-bg-hover-danger, var(--wb-raw-hover-danger));
+  --wb-focus-ring: var(--dsw-focus-ring-color, var(--wb-raw-focus));
+  --wb-focus-width: var(--dsw-focus-ring-width, 2px);
+  --wb-elevation: var(--dsw-elevation-prominent, var(--wb-raw-shadow-lg));
+  --wb-elevation-stroke: var(--dsw-elevation-stroke-color, var(--wb-border-2));
+  --wb-shadow-sm: var(--wb-raw-shadow-sm);
+  --wb-shadow-md: var(--wb-raw-shadow-md);
+  --wb-mask-bg: rgba(15, 23, 42, 0.52);
+
+  /* Typography & Radii */
+  --wb-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --wb-mono: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+  --wb-radius-xs: var(--dsw-radius-xs, 7px);
+  --wb-radius-sm: var(--dsw-radius-sm, 8px);
+  --wb-radius-md: var(--dsw-radius-md, 10px);
+  --wb-radius-lg: var(--dsw-radius-lg, 14px);
+  --wb-radius-xl: var(--dsw-radius-xl, 16px);
+  --wb-max-width: 1060px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wb-raw-bg: #0f1218;
+    --wb-raw-surface-1: #171c27;
+    --wb-raw-surface-2: #202635;
+    --wb-raw-input: #11151e;
+    --wb-raw-border-1: rgba(148, 163, 184, 0.17);
+    --wb-raw-border-2: rgba(148, 163, 184, 0.3);
+    --wb-raw-border-3: rgba(148, 163, 184, 0.42);
+    --wb-raw-text-1: #e7ecf5;
+    --wb-raw-text-2: #94a0b8;
+    --wb-raw-text-3: #79859e;
+    --wb-raw-brand: #4f8cff;
+    --wb-raw-brand-hover: #3b7bff;
+    --wb-raw-brand-soft: rgba(79, 140, 255, 0.17);
+    --wb-raw-ok: #22c55e;
+    --wb-raw-ok-soft: rgba(34, 197, 94, 0.16);
+    --wb-raw-warn: #f59e0b;
+    --wb-raw-warn-soft: rgba(245, 158, 11, 0.16);
+    --wb-raw-err: #f87171;
+    --wb-raw-err-soft: rgba(239, 68, 68, 0.16);
+    --wb-raw-purple: #a78bfa;
+    --wb-raw-purple-soft: rgba(139, 92, 246, 0.18);
+    --wb-raw-hover: rgba(255, 255, 255, 0.055);
+    --wb-raw-hover-danger: rgba(239, 68, 68, 0.14);
+    --wb-raw-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
+    --wb-raw-shadow-md: 0 8px 26px rgba(0, 0, 0, 0.32);
+    --wb-raw-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
+  }
+}
+
+:root[data-theme="dark"] {
+  --wb-raw-bg: #0f1218;
+  --wb-raw-surface-1: #171c27;
+  --wb-raw-surface-2: #202635;
+  --wb-raw-input: #11151e;
+  --wb-raw-border-1: rgba(148, 163, 184, 0.17);
+  --wb-raw-border-2: rgba(148, 163, 184, 0.3);
+  --wb-raw-border-3: rgba(148, 163, 184, 0.42);
+  --wb-raw-text-1: #e7ecf5;
+  --wb-raw-text-2: #94a0b8;
+  --wb-raw-text-3: #79859e;
+  --wb-raw-brand: #4f8cff;
+  --wb-raw-brand-hover: #3b7bff;
+  --wb-raw-brand-soft: rgba(79, 140, 255, 0.17);
+  --wb-raw-ok: #22c55e;
+  --wb-raw-ok-soft: rgba(34, 197, 94, 0.16);
+  --wb-raw-warn: #f59e0b;
+  --wb-raw-warn-soft: rgba(245, 158, 11, 0.16);
+  --wb-raw-err: #f87171;
+  --wb-raw-err-soft: rgba(239, 68, 68, 0.16);
+  --wb-raw-purple: #a78bfa;
+  --wb-raw-purple-soft: rgba(139, 92, 246, 0.18);
+  --wb-raw-hover: rgba(255, 255, 255, 0.055);
+  --wb-raw-hover-danger: rgba(239, 68, 68, 0.14);
+  --wb-raw-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
+  --wb-raw-shadow-md: 0 8px 26px rgba(0, 0, 0, 0.32);
+  --wb-raw-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
+}
