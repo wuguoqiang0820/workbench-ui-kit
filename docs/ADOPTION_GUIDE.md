@@ -20,10 +20,10 @@
 
 ```bash
 # pnpm（推荐）
-pnpm add -D link:/home/wuguoqiang/projects/workbench-ui-kit
+pnpm add -D link:/home/wuguoqiang/orca/projects/workbench-ui-kit
 
 # 或 npm
-npm install --save-dev file:/home/wuguoqiang/projects/workbench-ui-kit
+npm install --save-dev file:/home/wuguoqiang/orca/projects/workbench-ui-kit
 ```
 
 ### 2. 导入 Token 与基础组件样式
@@ -89,7 +89,7 @@ DSH 客户端插件（`client.js`）通常是单文件打包，内部使用 `` c
 在插件目录安装开发依赖或直接调用本机 CLI：
 
 ```bash
-pnpm add -D link:/home/wuguoqiang/projects/workbench-ui-kit
+pnpm add -D link:/home/wuguoqiang/orca/projects/workbench-ui-kit
 ```
 
 在项目根目录创建 `.workbench-ui.json`：
@@ -125,7 +125,7 @@ pnpm add -D link:/home/wuguoqiang/projects/workbench-ui-kit
 ### 1. 同步基础样式
 
 ```bash
-node /home/wuguoqiang/projects/workbench-ui-kit/bin/workbench-ui-sync.mjs ./internal/web/static/vendor
+node /home/wuguoqiang/orca/projects/workbench-ui-kit/bin/workbench-ui-sync.mjs ./internal/web/static/vendor
 ```
 
 在 HTML 中引入：
@@ -141,10 +141,10 @@ node /home/wuguoqiang/projects/workbench-ui-kit/bin/workbench-ui-sync.mjs ./inte
 ```makefile
 .PHONY: lint-ui sync-ui
 sync-ui:
-	node /home/wuguoqiang/projects/workbench-ui-kit/bin/workbench-ui-sync.mjs ./internal/web/static/vendor
+	node /home/wuguoqiang/orca/projects/workbench-ui-kit/bin/workbench-ui-sync.mjs ./internal/web/static/vendor
 
 lint-ui:
-	node /home/wuguoqiang/projects/workbench-ui-kit/bin/workbench-ui-lint.mjs \
+	node /home/wuguoqiang/orca/projects/workbench-ui-kit/bin/workbench-ui-lint.mjs \
 		--tokens ./internal/web/static/vendor/tokens.css \
 		--css ./internal/web/static/app.css \
 		--markup ./internal/web/static/index.html \
@@ -164,7 +164,7 @@ lint-ui:
 #!/usr/bin/env bash
 set -euo pipefail
 if git diff --cached --name-only | grep -qE '\.(css|html|jsx?|tsx?)$'; then
-  node /home/wuguoqiang/projects/workbench-ui-kit/bin/workbench-ui-lint.mjs --quiet
+  node /home/wuguoqiang/orca/projects/workbench-ui-kit/bin/workbench-ui-lint.mjs --quiet
 fi
 ```
 
