@@ -16,14 +16,16 @@
 
 ## 场景一：Node / React / Vite / 原生 Web 前端项目
 
-### 1. 通过本地 link 接入（无需发布 npm）
+### 1. 通过本地 link 或 GitHub 仓库接入（无需发布 npm）
 
 ```bash
-# pnpm（推荐）
+# 本机开发（软链，改一次所有项目立即生效）
 pnpm add -D link:/home/wuguoqiang/orca/projects/workbench-ui-kit
 
+# 跨机器 / GitHub CI（直接拉取 GitHub 仓库）
+pnpm add -D github:wuguoqiang0820/workbench-ui-kit
 # 或 npm
-npm install --save-dev file:/home/wuguoqiang/orca/projects/workbench-ui-kit
+npm install --save-dev github:wuguoqiang0820/workbench-ui-kit
 ```
 
 ### 2. 导入 Token 与基础组件样式

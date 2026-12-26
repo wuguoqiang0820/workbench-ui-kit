@@ -2,6 +2,10 @@
   "name": "@wgq/workbench-ui",
   "version": "0.1.0",
   "description": "Zero-dependency Light/Dark + DSH-bridged workbench UI tokens, responsive component CSS, and mechanical UI linter.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wuguoqiang0820/workbench-ui-kit.git"
+  },
   "type": "module",
   "license": "MIT",
   "exports": {
