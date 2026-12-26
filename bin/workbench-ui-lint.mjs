@@ -101,8 +101,9 @@ const result = lintWorkbenchUI(merged);
 
 if (args.json) {
   console.log(JSON.stringify(result, null, 2));
-} else if (!result.ok || result.warningCount > 0 || !args.quiet) {
+} else if (!result.ok || (!args.quiet && result.warningCount > 0) || !args.quiet) {
   for (const item of result.issues) {
+    if (args.quiet && item.severity !== 'error') continue;
     const rel = path.relative(process.cwd(), item.file) || item.file;
     const tag = item.severity === 'error' ? 'ERROR' : 'WARN ';
     console.log(`${tag} [${item.rule}] ${rel}:${item.line} — ${item.message}`);
