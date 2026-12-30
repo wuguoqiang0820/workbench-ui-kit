@@ -1,0 +1,88 @@
+/* @wgq/workbench-ui · Optional Ant Design v5/v6 Token Bridge
+ * Load after @wgq/workbench-ui/all.css (or tokens.css + workbench.css).
+ * Aligns Ant Design cards, sticky tables, segmented controls, drawers, and modals
+ * with --wb-* Light/Dark and DSH host tokens without adding any runtime dependency.
+ */
+
+.wb-shell .ant-card {
+  background: var(--wb-card-bg);
+  border-color: var(--wb-card-border);
+  border-radius: var(--wb-radius-lg);
+}
+
+.wb-shell .ant-card-head {
+  border-bottom-color: var(--wb-border-1);
+}
+
+.wb-shell .ant-table-wrapper .ant-table {
+  background: var(--wb-surface-1);
+  border-radius: var(--wb-radius-md);
+}
+
+.wb-shell .ant-table-wrapper .ant-table-content {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wb-shell .ant-table-wrapper .ant-table-sticky-holder {
+  z-index: 12;
+  background: var(--wb-surface-2);
+  box-shadow: var(--wb-shadow-sm);
+}
+
+.wb-shell .ant-table-wrapper .ant-table-sticky-scroll {
+  z-index: 14;
+  background: var(--wb-surface-1);
+  border-top: 1px solid var(--wb-border-1);
+}
+
+.wb-shell .ant-table-wrapper .ant-table-sticky-scroll-bar {
+  background: var(--wb-border-3);
+  border-radius: var(--wb-radius-xs);
+}
+
+.wb-shell .ant-table-wrapper .ant-table-sticky-scroll-bar:hover,
+.wb-shell .ant-table-wrapper .ant-table-sticky-scroll-bar-active {
+  background: var(--wb-text-3);
+}
+
+.wb-shell .ant-table-wrapper .ant-table-thead > tr > th {
+  background: var(--wb-surface-2);
+  color: var(--wb-text-2);
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  border-bottom-color: var(--wb-border-1);
+}
+
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr > td {
+  border-bottom-color: var(--wb-border-1);
+}
+
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td {
+  background: var(--wb-hover);
+}
+
+.wb-shell .ant-segmented {
+  background: var(--wb-surface-2);
+  border: 1px solid var(--wb-border-1);
+}
+
+.wb-shell .ant-drawer-content,
+.wb-shell .ant-modal-content {
+  background: var(--wb-surface-1);
+  color: var(--wb-text-1);
+}
+
+.wb-shell .ant-drawer-header,
+.wb-shell .ant-modal-header {
+  background: var(--wb-surface-1);
+  border-bottom-color: var(--wb-border-1);
+}
+
+@media (max-width: 640px) {
+  .wb-shell .ant-table-wrapper .ant-table-thead > tr > th,
+  .wb-shell .ant-table-wrapper .ant-table-tbody > tr > td {
+    padding: 8px 9px;
+  }
+}

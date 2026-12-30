@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@wgq/workbench-ui · 多形态页面与全套设计元素预览</title>
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("wb_showcase_theme"),n=localStorage.getItem("wb_showcase_density");if(t==="light"||t==="dark")d.dataset.theme=t;if(n==="compact"||n==="comfortable")d.dataset.density=n;}catch(e){}})();</script>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="../workbench.css" />
+  <link rel="stylesheet" href="../layouts.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--wb-bg);
+      color: var(--wb-text-1);
+      font-family: var(--wb-sans);
+      overflow-x: clip;
+    }
+    .demo-canvas-art {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      position: relative;
+      background-image:
+        linear-gradient(to right, var(--wb-border-1) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--wb-border-1) 1px, transparent 1px);
+      background-size: 32px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .demo-swatch-ok { background: var(--wb-ok); }
+    .demo-swatch-warn { background: var(--wb-warn); }
+    .demo-swatch-err { background: var(--wb-err); }
+    .demo-swatch-purple { background: var(--wb-purple); }
+    .demo-preview-box {
+      border: 1px solid var(--wb-border-2);
+      border-radius: var(--wb-radius-lg);
+      overflow: hidden;
+      background: var(--wb-bg);
+    }
+    .demo-preview-box .wb-center-page {
+      min-height: 460px;
+    }
+    .demo-preview-box .wb-shell {
+      min-height: 360px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wb-shell is-sidebar" id="app-shell">
+    <div class="wb-sidebar-mask wb-hidden" id="sidebar-mask"></div>
+
+    <!-- 左侧边栏（232px <-> 68px 可折叠 + <=960px 移动抽屉） -->
+    <aside class="wb-sidebar" id="sidebar" aria-label="主导航">
+      <div class="wb-sidebar-head">
+        <a class="wb-brand" href="#overview" data-view-link="overview">
+          <span class="wb-brand-mark">W</span>
+          <div class="wb-brand-text">
+            <div class="wb-brand-title">Workbench UI Kit</div>
+            <div class="wb-brand-sub">v0.3 · 7 种页面形态</div>
+          </div>
+        </a>
+        <button type="button" class="wb-btn wb-btn-ghost wb-btn-xs wb-btn-icon" id="btn-collapse" title="展开/收起侧边栏">⇄</button>
+      </div>
+
+      <nav class="wb-sidebar-nav">
+        <div class="wb-nav-section">页面形态</div>
+        <button type="button" class="wb-nav-item is-active" data-view="overview" title="总览与核心元素">
+          <span class="wb-nav-item-main"><span>◫</span><span class="wb-nav-label">侧栏壳与核心元素</span></span>
+          <span class="wb-pill wb-mono">12</span>
+        </button>
+        <button type="button" class="wb-nav-item" data-view="workbench" title="多维筛选与吸顶详情">
+          <span class="wb-nav-item-main"><span>▤</span><span class="wb-nav-label">多维筛选与吸顶详情</span></span>
+          <span class="wb-dot-sm is-ok"></span>
+        </button>
+        <button type="button" class="wb-nav-item" data-view="canvas" title="全幅画布与悬浮检视">
+          <span class="wb-nav-item-main"><span>◎</span><span class="wb-nav-label">全幅画布 / GIS 检视</span></span>
+          <span class="wb-pill wb-mono">Full</span>
+        </button>
+        <button type="button" class="wb-nav-item" data-view="split" title="主从双栏与章节树">
+          <span class="wb-nav-item-main"><span>◧</span><span class="wb-nav-label">主从双栏与目录树</span></span>
+        </button>
+        <button type="button" class="wb-nav-item" data-view="media" title="媒体墙、附件与版本">
+          <span class="wb-nav-item-main"><span>◰</span><span class="wb-nav-label">媒体墙 / 附件 / 版本</span></span>
+        </button>
+
+        <div class="wb-nav-section">工具与独立形态</div>
+        <button type="button" class="wb-nav-item" data-view="tools" title="全高终端与内嵌文档">
+          <span class="wb-nav-item-main"><span>&gt;_</span><span class="wb-nav-label">终端日志与内嵌文档</span></span>
+          <span class="wb-dot-sm is-ok"></span>
+        </button>
+        <button type="button" class="wb-nav-item" data-view="standalone" title="顶栏居中与聚焦页">
+          <span class="wb-nav-item-main"><span>▢</span><span class="wb-nav-label">顶栏壳与聚焦登录页</span></span>
+        </button>
+      </nav>
+
+      <div class="wb-sidebar-foot">
+        <button type="button" class="wb-sidebar-account" id="btn-open-drawer" title="打开右侧抽屉示例">
+          <span class="wb-dot is-ok is-pulse"></span>
+          <div class="wb-sidebar-account-info">
+            <div class="wb-sidebar-account-name">生产节点 · 已连接</div>
+            <div class="wb-sidebar-account-sub wb-mono">点击预览侧滑抽屉</div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <div class="wb-content-wrap" id="content-wrap">
+      <header class="wb-header">
+        <div class="wb-topbar-inner" id="topbar-inner">
+          <div class="wb-row wb-topbar-title-group">
+            <button type="button" class="wb-btn wb-btn-xs wb-mobile-menu-btn" id="btn-mobile-menu" aria-label="打开菜单">☰</button>
+            <div class="wb-topbar-title-text">
+              <div class="wb-strong" id="page-title">侧栏壳与核心元素</div>
+              <div class="wb-xs wb-muted wb-topbar-desc" id="page-desc">展示左侧可折叠导航、复合作用域栏、4 格总览、按钮/徽章/进度横幅与浮层</div>
+            </div>
+          </div>
+
+          <!-- 顶栏复合上下文选择器 -->
+          <div class="wb-scope-bar" role="region" aria-label="全局上下文筛选">
+            <div class="wb-mini-seg" role="tablist">
+              <button type="button" class="wb-mini-seg-btn is-active" data-mini-seg="active">当前在管</button>
+              <button type="button" class="wb-mini-seg-btn" data-mini-seg="history">汇总历史</button>
+            </div>
+            <span class="wb-scope-sep">|</span>
+            <span class="wb-scope-icon">◉</span>
+            <select class="wb-scope-select" aria-label="区域">
+              <option>全部区域 (12)</option>
+              <option>东区 · 8 节点</option>
+              <option>西区 · 6 节点</option>
+            </select>
+            <span class="wb-scope-sep">/</span>
+            <select class="wb-scope-select" aria-label="项目">
+              <option>全部工作空间</option>
+              <option>核心采集集群</option>
+              <option>GIS 空间台账</option>
+            </select>
+            <button type="button" class="wb-btn wb-btn-xs wb-scope-action" id="btn-scope-drawer">全景</button>
+          </div>
+
+          <div class="wb-actions wb-topbar-actions">
+            <button type="button" class="wb-btn wb-btn-xs" id="btn-density">紧凑</button>
+            <button type="button" class="wb-btn wb-btn-xs" id="btn-open-modal">弹窗</button>
+            <button type="button" class="wb-btn wb-btn-xs" id="btn-toast">提示</button>
+            <button type="button" class="wb-btn wb-btn-xs wb-btn-primary" id="btn-theme">深色</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="wb-main" id="main-area">
+        <!-- VIEW 1: Overview & Core Elements -->
+        <div class="wb-stack" data-panel="overview">
+          <section class="wb-hero-grid" aria-label="运行总览">
+            <div class="wb-hero-card wb-hero-clickable">
+              <div class="wb-hero-top">
+                <span class="wb-hero-label">采集服务状态</span>
+                <span class="wb-dot is-ok is-pulse"></span>
+              </div>
+              <div class="wb-hero-val wb-mono wb-text-ok">运行中</div>
+              <div class="wb-hero-sub">已连续稳定运行 14 天 · 0 异常</div>
+            </div>
+            <div class="wb-hero-card wb-hero-clickable">
+              <div class="wb-hero-top">
+                <span class="wb-hero-label">已入库记录</span>
+                <span class="wb-badge wb-badge-ok">已完整</span>
+              </div>
+              <div class="wb-hero-val wb-mono">48,920</div>
+              <div class="wb-hero-sub">较昨日新增 +1,240 条</div>
+            </div>
+            <div class="wb-hero-card wb-hero-clickable">
+              <div class="wb-hero-top">
+                <span class="wb-hero-label">待补齐缺口</span>
+                <span class="wb-badge wb-badge-warn">部分入库</span>
+              </div>
+              <div class="wb-hero-val wb-mono wb-text-warn">128</div>
+              <div class="wb-hero-sub">点击触发增量同步任务</div>
+            </div>
+            <div class="wb-hero-card">
+              <div class="wb-hero-top">
+                <span class="wb-hero-label">自动轮询同步</span>
+                <button type="button" role="switch" aria-checked="true" class="wb-switch is-on" data-switch>
+                  <span class="wb-switch-thumb"></span>
+                </button>
+              </div>
+              <div class="wb-hero-val wb-mono">每 15 分钟</div>
+              <div class="wb-hero-sub">上次检查：刚刚</div>
+            </div>
+          </section>
+
+          <!-- 实时后台进度横幅 -->
+          <section class="wb-progress-banner">
+            <div class="wb-toolbar">
+              <div class="wb-row">
+                <span class="wb-dot is-info is-pulse"></span>
+                <div>
+                  <div class="wb-strong">正在批量同步源站档案与实景媒体</div>
+                  <div class="wb-xs wb-muted">当前阶段：第 18 / 24 页 · 已缓存 342 项（失败 0）</div>
+                </div>
+              </div>
+              <button type="button" class="wb-btn wb-btn-xs">中止任务</button>
+            </div>
+            <div class="wb-progress">
+              <div class="wb-progress-fill" style="width: 75%"></div>
+            </div>
+            <div class="wb-xs wb-muted wb-mono wb-progress-log">[19:52:04] GET /api/v2/records?page=18 -> 200 OK (184ms) · saved 20 rows</div>
+          </section>
+
+          <div class="wb-grid-2">
+            <section class="wb-card wb-stack">
+              <div class="wb-card-head">
+                <div>
+                  <div class="wb-strong">按钮梯度、状态徽章与溢出胶囊</div>
+                  <div class="wb-xs wb-muted">贯彻「状态归状态、按钮归按钮」规范</div>
+                </div>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="wb-btn wb-btn-primary wb-btn-lg">主操作 LG</button>
+                <button type="button" class="wb-btn wb-btn-primary">默认按钮</button>
+                <button type="button" class="wb-btn wb-btn-sm">紧凑 SM</button>
+                <button type="button" class="wb-btn wb-btn-xs">微按钮 XS</button>
+                <button type="button" class="wb-btn wb-btn-danger wb-btn-sm">危险操作</button>
+                <button type="button" class="wb-btn wb-btn-ghost wb-btn-sm">幽灵按钮</button>
+              </div>
+              <div class="wb-row">
+                <span class="wb-badge wb-badge-ok">✓ 已完整</span>
+                <span class="wb-badge wb-badge-info">● 同步中 <span class="wb-badge-detail wb-mono">18/24</span></span>
+                <button type="button" class="wb-badge wb-badge-warn wb-badge-btn">! 缺 128 条未同步</button>
+                <span class="wb-badge wb-badge-err">✕ 缓存失败</span>
+                <span class="wb-badge wb-badge-purple">特例模板</span>
+                <span class="wb-badge wb-badge-subtle">未摸底</span>
+              </div>
+              <div class="wb-chips">
+                <span class="wb-chip">8080/tcp</span>
+                <span class="wb-chip">443/tcp</span>
+                <span class="wb-chip is-more">+14</span>
+              </div>
+              <div class="wb-alert wb-alert-ok">全部样式严格消费 <code>--wb-*</code> Token，支持亮暗双主题与 DSH 宿主自动桥接。</div>
+              <div class="wb-alert wb-alert-warn">移动端触屏输入框自动锁定 <code>16px</code> 字号，避免 iOS 聚焦放大。</div>
+            </section>
+
+            <section class="wb-card wb-stack">
+              <div class="wb-card-head">
+                <div>
+                  <div class="wb-strong">表单原语与语义色文字</div>
+                  <div class="wb-xs wb-muted">支持焦点环、禁用态与网格自适应</div>
+                </div>
+              </div>
+              <div class="wb-grid-2">
+                <div class="wb-field">
+                  <label class="wb-label">服务节点名称</label>
+                  <input class="wb-input" value="collector-cn-east-01" />
+                </div>
+                <div class="wb-field">
+                  <label class="wb-label">调度模式</label>
+                  <select class="wb-select">
+                    <option>增量并发（推荐）</option>
+                    <option>全量重建</option>
+                    <option>仅探测基准</option>
+                  </select>
+                </div>
+              </div>
+              <div class="wb-field">
+                <label class="wb-label">备注说明</label>
+                <textarea class="wb-textarea" rows="2">支持自定义过滤表达式与断点续传。</textarea>
+              </div>
+              <div class="wb-row wb-xs">
+                <span class="wb-text-brand wb-strong">品牌色</span>
+                <span class="wb-text-ok wb-strong">正常绿</span>
+                <span class="wb-text-warn wb-strong">告警橙</span>
+                <span class="wb-text-err wb-strong">错误红</span>
+                <span class="wb-text-purple wb-strong">标签紫</span>
+                <span class="wb-text-muted">次要文字</span>
+                <span class="wb-text-subtle">弱化提示</span>
+              </div>
+              <hr class="wb-divider is-dashed" />
+              <div class="wb-input-group">
+                <span class="wb-input-addon">🔍</span>
+                <input class="wb-input" placeholder="带前后缀搜索框（.wb-input-group）..." />
+                <span class="wb-input-addon wb-mono">⌘K</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- 新增高频微元素：面包屑、步骤条、时间线、骨架屏、纯 CSS 折叠、分页条 -->
+          <div class="wb-grid-2">
+            <section class="wb-card wb-stack">
+              <nav class="wb-breadcrumb" aria-label="面包屑">
+                <a class="wb-breadcrumb-item" href="#overview">工作台</a>
+                <span class="wb-breadcrumb-sep">/</span>
+                <a class="wb-breadcrumb-item" href="#overview">数据同步</a>
+                <span class="wb-breadcrumb-sep">/</span>
+                <span class="wb-breadcrumb-item is-current">执行链路与时间线</span>
+              </nav>
+              <div class="wb-steps">
+                <span class="wb-step is-done"><span class="wb-step-num">✓</span><span>源站摸底</span></span>
+                <span class="wb-step is-active"><span class="wb-step-num">2</span><span>批量落库</span></span>
+                <span class="wb-step"><span class="wb-step-num">3</span><span>媒体缓存</span></span>
+              </div>
+              <hr class="wb-divider" />
+              <ol class="wb-timeline">
+                <li class="wb-timeline-item">
+                  <span class="wb-timeline-dot is-ok"></span>
+                  <div class="wb-timeline-body">
+                    <div class="wb-timeline-title">源站基准探测完成</div>
+                    <div class="wb-timeline-time wb-mono">19:48:02</div>
+                    <div class="wb-timeline-desc">识别 12 个区域共 48,920 条有效记录，无异常接口。</div>
+                  </div>
+                </li>
+                <li class="wb-timeline-item">
+                  <span class="wb-timeline-dot is-warn"></span>
+                  <div class="wb-timeline-body">
+                    <div class="wb-timeline-title">增量补齐 128 条缺失工单</div>
+                    <div class="wb-timeline-time wb-mono">19:52:04</div>
+                    <div class="wb-timeline-desc">已自动重试限流请求 2 次，预计 18 秒后完成。</div>
+                  </div>
+                </li>
+                <li class="wb-timeline-item">
+                  <span class="wb-timeline-dot is-subtle"></span>
+                  <div class="wb-timeline-body">
+                    <div class="wb-timeline-title">等待生成离线媒体校验清单</div>
+                    <div class="wb-timeline-time wb-mono">待执行</div>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="wb-card wb-stack">
+              <div class="wb-strong">纯 CSS 折叠面板、骨架屏与分页条</div>
+              <details class="wb-collapse" open>
+                <summary class="wb-collapse-summary">高级并发与重试参数（&lt;details class="wb-collapse"&gt;）</summary>
+                <div class="wb-collapse-body wb-xs wb-muted">
+                  无需任何 JS 即可原生展开/收起，支持键盘操作与无障碍语义。当前配置：并发 4 路 · 指数退避 500ms · 自动断点续传。
+                </div>
+              </details>
+              <div class="wb-skeleton-card">
+                <div class="wb-row">
+                  <span class="wb-skeleton wb-skeleton-circle"></span>
+                  <div class="wb-stack" style="flex:1; gap:6px;">
+                    <span class="wb-skeleton wb-skeleton-line is-half"></span>
+                    <span class="wb-skeleton wb-skeleton-line is-sm is-short"></span>
+                  </div>
+                </div>
+                <span class="wb-skeleton wb-skeleton-line"></span>
+                <span class="wb-skeleton wb-skeleton-line is-lg is-half"></span>
+              </div>
+              <div class="wb-pager">
+                <span class="wb-pager-info wb-mono">第 2 / 12 页 · 共 240 条</span>
+                <div class="wb-pager-btns">
+                  <button type="button" class="wb-pager-btn">‹</button>
+                  <button type="button" class="wb-pager-btn">1</button>
+                  <button type="button" class="wb-pager-btn is-active">2</button>
+                  <button type="button" class="wb-pager-btn">3</button>
+                  <button type="button" class="wb-pager-btn">›</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- VIEW 2: Multi-Dimensional Filter & Sticky Detail Workbench -->
+        <div class="wb-stack wb-hidden" data-panel="workbench">
+          <section class="wb-card wb-stack">
+            <div class="wb-toolbar">
+              <div>
+                <div class="wb-strong">第一步：可点选统计瓦片网格（.wb-tile-grid）</div>
+                <div class="wb-xs wb-muted">PC 6 列 → 平板 3 列 → 手机 2 列，高亮选中即联动下方对象列表</div>
+              </div>
+              <button type="button" class="wb-btn wb-btn-xs wb-btn-primary">重置全部</button>
+            </div>
+            <div class="wb-tile-grid" data-selectable-group>
+              <button type="button" class="wb-tile is-active">
+                <div class="wb-tile-top"><span class="wb-strong">东城区</span><span class="wb-pill wb-mono">14 标</span></div>
+                <div class="wb-tile-sub wb-text-ok wb-mono">3,420 单 · 820 段</div>
+              </button>
+              <button type="button" class="wb-tile">
+                <div class="wb-tile-top"><span class="wb-strong">西城区</span><span class="wb-pill wb-mono">11 标</span></div>
+                <div class="wb-tile-sub wb-text-ok wb-mono">2,190 单 · 640 段</div>
+              </button>
+              <button type="button" class="wb-tile">
+                <div class="wb-tile-top"><span class="wb-strong">南山区</span><span class="wb-pill wb-mono">18 标</span></div>
+                <div class="wb-tile-sub wb-text-brand wb-mono">设施 1,120 段</div>
+              </button>
+              <button type="button" class="wb-tile">
+                <div class="wb-tile-top"><span class="wb-strong">北新区</span><span class="wb-pill wb-mono">9 标</span></div>
+                <div class="wb-tile-sub wb-muted">22 份合同</div>
+              </button>
+              <button type="button" class="wb-tile">
+                <div class="wb-tile-top"><span class="wb-strong">高新区</span><span class="wb-pill wb-mono">12 标</span></div>
+                <div class="wb-tile-sub wb-text-warn wb-mono">缺 46 单未同步</div>
+              </button>
+              <button type="button" class="wb-tile">
+                <div class="wb-tile-top"><span class="wb-strong">港务区</span><span class="wb-pill wb-mono">6 标</span></div>
+                <div class="wb-tile-sub wb-muted">无匹配变更</div>
+              </button>
+            </div>
+          </section>
+
+          <section class="wb-card wb-stack">
+            <div class="wb-toolbar">
+              <div class="wb-row">
+                <span class="wb-strong">第二步：横向胶囊筛选条（.wb-pill-strip）</span>
+                <span class="wb-badge wb-badge-subtle">5 家</span>
+              </div>
+              <span class="wb-xs wb-muted">跨区域快捷直达单个承接单位</span>
+            </div>
+            <div class="wb-pill-strip" data-pill-group>
+              <button type="button" class="wb-pill-btn is-selected"><span>全部单位</span><span class="wb-mono wb-xs">5家</span></button>
+              <button type="button" class="wb-pill-btn"><span>城建养护集团</span><span class="wb-mono wb-xs">12标·4区</span></button>
+              <button type="button" class="wb-pill-btn"><span>交投市政工程</span><span class="wb-mono wb-xs">9标·3区</span></button>
+              <button type="button" class="wb-pill-btn"><span>路桥运维一公司</span><span class="wb-mono wb-xs">7标·2区</span></button>
+              <button type="button" class="wb-pill-btn is-dim"><span>恒通建设</span><span class="wb-badge wb-badge-subtle">历史</span></button>
+            </div>
+          </section>
+
+          <section class="wb-card wb-stack">
+            <div class="wb-toolbar">
+              <div class="wb-row">
+                <span class="wb-strong">第三步：对象卡片网格（.wb-entity-grid）</span>
+                <span class="wb-badge wb-badge-subtle">4 项</span>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="wb-filter-pill is-active">全部</button>
+                <button type="button" class="wb-filter-pill">道路维护</button>
+                <button type="button" class="wb-filter-pill">桥隧专项</button>
+              </div>
+            </div>
+            <div class="wb-entity-grid" data-entity-group>
+              <button type="button" class="wb-entity-card is-selected">
+                <div class="wb-entity-top">
+                  <span class="wb-entity-name">东城主干道一标</span>
+                  <span class="wb-badge wb-badge-ok">进行中</span>
+                </div>
+                <div class="wb-entity-meta">2021–2026 (4份) · 城建养护集团</div>
+                <div class="wb-entity-foot wb-mono">
+                  <span>小修 <strong class="wb-text-brand">482</strong></span>
+                  <span>抢修 <strong class="wb-text-warn">31</strong></span>
+                  <span class="wb-dot-sm is-ok"></span>
+                </div>
+              </button>
+              <button type="button" class="wb-entity-card">
+                <div class="wb-entity-top">
+                  <span class="wb-entity-name">东城桥梁隧道二标</span>
+                  <span class="wb-badge wb-badge-ok">进行中</span>
+                </div>
+                <div class="wb-entity-meta">2022–2026 (3份) · 交投市政工程</div>
+                <div class="wb-entity-foot wb-mono">
+                  <span>小修 <strong class="wb-text-brand">216</strong></span>
+                  <span>抢修 <strong class="wb-text-warn">19</strong></span>
+                  <span class="wb-dot-sm is-ok"></span>
+                </div>
+              </button>
+              <button type="button" class="wb-entity-card">
+                <div class="wb-entity-top">
+                  <span class="wb-entity-name">快速路高架综合标</span>
+                  <span class="wb-badge wb-badge-warn">待同步</span>
+                </div>
+                <div class="wb-entity-meta">2023–2026 (2份) · 路桥运维一公司</div>
+                <div class="wb-entity-foot wb-mono">
+                  <span>小修 <strong>0</strong></span>
+                  <span>缺 <strong>94</strong> 单</span>
+                  <span class="wb-dot-sm is-warn"></span>
+                </div>
+              </button>
+              <button type="button" class="wb-entity-card">
+                <div class="wb-entity-top">
+                  <span class="wb-entity-name">老城片区历史标段</span>
+                  <span class="wb-badge wb-badge-subtle">历史</span>
+                </div>
+                <div class="wb-entity-meta">2019–2022 (3份) · 恒通建设</div>
+                <div class="wb-entity-foot wb-mono">
+                  <span>小修 <strong class="wb-text-brand">615</strong></span>
+                  <span>抢修 <strong class="wb-text-warn">44</strong></span>
+                  <span class="wb-dot-sm is-subtle"></span>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- 吸顶多页签详情面板 -->
+          <section class="wb-card wb-detail-panel">
+            <div class="wb-detail-banner has-sticky-tabs">
+              <div class="wb-toolbar">
+                <div>
+                  <div class="wb-row">
+                    <span class="wb-strong">东城主干道一标 · 详情工作台</span>
+                    <span class="wb-badge wb-badge-ok">同步完备 100%</span>
+                  </div>
+                  <div class="wb-xs wb-muted">采用 overflow: clip 放行内部子页签 position: sticky 吸顶</div>
+                </div>
+                <button type="button" class="wb-btn wb-btn-xs wb-btn-primary" data-trigger-drawer>查看工单抽屉</button>
+              </div>
+              <div class="wb-status-matrix" style="margin-top: 10px;">
+                <div class="wb-status-matrix-item"><span class="wb-muted">小修工单池</span><span class="wb-mono wb-text-ok">482 / 482</span></div>
+                <div class="wb-status-matrix-item"><span class="wb-muted">抢修工单池</span><span class="wb-mono wb-text-ok">31 / 31</span></div>
+                <div class="wb-status-matrix-item"><span class="wb-muted">在管设施台账</span><span class="wb-mono wb-text-brand">168 / 168</span></div>
+                <div class="wb-status-matrix-item"><span class="wb-muted">附件高清原图</span><span class="wb-mono wb-text-warn">92 / 110</span></div>
+              </div>
+            </div>
+
+            <div class="wb-sticky-subtabs">
+              <div class="wb-subtabs" role="tablist">
+                <button type="button" class="wb-subtab is-active">历年账本</button>
+                <button type="button" class="wb-subtab">小修明细 (482)</button>
+                <button type="button" class="wb-subtab">抢修明细 (31)</button>
+                <button type="button" class="wb-subtab">设施台账</button>
+                <button type="button" class="wb-subtab">价格清单</button>
+                <button type="button" class="wb-subtab">附件照片库</button>
+              </div>
+            </div>
+
+            <div class="wb-stack">
+              <div class="wb-filter-bar wb-xs">
+                <span>当前命中：<strong class="wb-mono">513</strong> 条</span>
+                <span>累计审定额：<strong class="wb-mono wb-text-brand">¥ 1,284.60 万</strong></span>
+                <span class="wb-badge wb-badge-ok">全部已缓存详情</span>
+              </div>
+
+              <div class="wb-table-wrap wb-scroll-table">
+                <table class="wb-table">
+                  <thead>
+                    <tr>
+                      <th>年度</th>
+                      <th>工单编号</th>
+                      <th>工程名称</th>
+                      <th>类型</th>
+                      <th>验收金额</th>
+                      <th>状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="wb-row-active wb-row-clickable">
+                      <td class="wb-mono">2026</td>
+                      <td class="wb-mono">XX-2026-0412</td>
+                      <td class="wb-strong">中山大道东段沥青罩面修补</td>
+                      <td><span class="wb-badge wb-badge-info">小修</span></td>
+                      <td class="wb-mono wb-strong">¥ 184,200</td>
+                      <td><span class="wb-badge wb-badge-ok">已缓存</span></td>
+                    </tr>
+                    <tr class="wb-row-clickable">
+                      <td class="wb-mono">2026</td>
+                      <td class="wb-mono">QX-2026-0089</td>
+                      <td>东环立交桥伸缩缝应急抢修</td>
+                      <td><span class="wb-badge wb-badge-warn">抢修</span></td>
+                      <td class="wb-mono">¥ 96,500</td>
+                      <td><span class="wb-badge wb-badge-ok">已缓存</span></td>
+                    </tr>
+                    <tr class="wb-row-clickable">
+                      <td class="wb-mono">2025</td>
+                      <td class="wb-mono">XX-2025-1103</td>
+                      <td>解放大道人行道盲道翻新工程</td>
+                      <td><span class="wb-badge wb-badge-info">小修</span></td>
+                      <td class="wb-mono">¥ 62,800</td>
+                      <td><span class="wb-badge wb-badge-subtle">未缓存</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 3: Full-Viewport Canvas / GIS + Floating Side Inspector -->
+        <div class="wb-canvas-page wb-hidden" data-panel="canvas">
+          <div class="wb-panel wb-canvas-bar">
+            <div class="wb-canvas-bar-left">
+              <button type="button" class="wb-btn wb-btn-xs" id="btn-toggle-canvas-side">◧ 图层</button>
+              <span class="wb-strong">东城区 · 空间一张图</span>
+              <span class="wb-badge wb-badge-ok">全幅视口</span>
+              <div class="wb-stat-pills">
+                <span class="wb-stat-pill">已上图 <strong class="wb-mono">820 / 840</strong></span>
+                <span class="wb-stat-pill">资料卡 <strong class="wb-mono">792</strong></span>
+                <span class="wb-stat-pill">工单落点 <strong class="wb-mono">513</strong></span>
+              </div>
+            </div>
+            <div class="wb-canvas-bar-right">
+              <div class="wb-seg-tabs">
+                <button type="button" class="wb-seg-tab is-active">电子图</button>
+                <button type="button" class="wb-seg-tab">卫星图</button>
+                <button type="button" class="wb-seg-tab">纯矢量</button>
+              </div>
+              <button type="button" class="wb-btn wb-btn-xs" id="btn-toggle-empty-banner">空态浮卡</button>
+              <button type="button" class="wb-btn wb-btn-xs wb-btn-primary" id="btn-toggle-inspector">悬浮检视</button>
+            </div>
+          </div>
+
+          <div class="wb-canvas-workspace">
+            <aside class="wb-panel wb-canvas-sidebar" id="canvas-sidebar">
+              <div class="wb-canvas-side-section">
+                <input class="wb-input" placeholder="搜索道路 / 桥梁 / 工单..." />
+              </div>
+              <div class="wb-canvas-side-section">
+                <div class="wb-canvas-side-title">图例与着色维度</div>
+                <div class="wb-legend">
+                  <div class="wb-legend-item"><span class="wb-swatch-line"></span><span>主干道路</span></div>
+                  <div class="wb-legend-item"><span class="wb-swatch-line demo-swatch-ok"></span><span>PQI 优</span></div>
+                  <div class="wb-legend-item"><span class="wb-swatch-dot demo-swatch-warn"></span><span>抢修点</span></div>
+                  <div class="wb-legend-item"><span class="wb-swatch-dot demo-swatch-err"></span><span>高风险点</span></div>
+                </div>
+              </div>
+              <div class="wb-canvas-side-section">
+                <div class="wb-canvas-side-title-row">
+                  <span class="wb-canvas-side-title">图层开关芯片</span>
+                  <span class="wb-xs wb-muted wb-mono">4 / 4</span>
+                </div>
+                <div class="wb-toggle-grid" data-toggle-chips>
+                  <button type="button" class="wb-toggle-chip is-active">
+                    <span class="wb-swatch-dot"></span><span class="wb-toggle-chip-name">市政道路</span><span class="wb-mono wb-xs">512</span>
+                  </button>
+                  <button type="button" class="wb-toggle-chip is-active">
+                    <span class="wb-swatch-dot demo-swatch-ok"></span><span class="wb-toggle-chip-name">桥梁隧道</span><span class="wb-mono wb-xs">128</span>
+                  </button>
+                  <button type="button" class="wb-toggle-chip is-active">
+                    <span class="wb-swatch-dot demo-swatch-warn"></span><span class="wb-toggle-chip-name">边坡挡墙</span><span class="wb-mono wb-xs">96</span>
+                  </button>
+                  <button type="button" class="wb-toggle-chip">
+                    <span class="wb-swatch-dot demo-swatch-purple"></span><span class="wb-toggle-chip-name">人行地道</span><span class="wb-mono wb-xs">84</span>
+                  </button>
+                </div>
+              </div>
+              <div class="wb-canvas-side-section is-scroll">
+                <div class="wb-canvas-side-title-row">
+                  <span class="wb-canvas-side-title">热点定位 TOP 榜</span>
+                  <span class="wb-xs wb-muted">按频次</span>
+                </div>
+                <div class="wb-rank-list" data-rank-group>
+                  <button type="button" class="wb-rank-item is-active">
+                    <span class="wb-rank-num wb-mono">1</span>
+                    <div class="wb-rank-main">
+                      <div class="wb-rank-name">中山大道东段</div>
+                      <div class="wb-xs wb-muted wb-mono">小修 38 · 抢修 6 · ¥ 246 万</div>
+                    </div>
+                  </button>
+                  <button type="button" class="wb-rank-item">
+                    <span class="wb-rank-num wb-mono">2</span>
+                    <div class="wb-rank-main">
+                      <div class="wb-rank-name">东环立交主桥</div>
+                      <div class="wb-xs wb-muted wb-mono">小修 24 · 抢修 5 · ¥ 198 万</div>
+                    </div>
+                  </button>
+                  <button type="button" class="wb-rank-item">
+                    <span class="wb-rank-num wb-mono">3</span>
+                    <div class="wb-rank-main">
+                      <div class="wb-rank-name">滨海快速辅道</div>
+                      <div class="wb-xs wb-muted wb-mono">小修 19 · 抢修 2 · ¥ 114 万</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <div class="wb-canvas-stage">
+              <div class="demo-canvas-art">
+                <div class="wb-muted wb-xs wb-mono">Full-Viewport Canvas Stage（可承载 Leaflet / ECharts / Canvas / ReactFlow）</div>
+              </div>
+
+              <!-- 空态居中引导浮卡 -->
+              <div class="wb-canvas-empty-card wb-hidden" id="canvas-empty-card">
+                <div class="wb-empty-title">当前作用域暂无空间落点</div>
+                <div class="wb-xs wb-muted">点击下方按钮一键同步道路矢量折线、设施官方资料卡与经纬度坐标。</div>
+                <button type="button" class="wb-btn wb-btn-primary wb-btn-sm">一键拉取并上图</button>
+              </div>
+
+              <!-- 右侧悬浮检视面板 -->
+              <aside class="wb-inspector" id="canvas-inspector" aria-label="对象检视面板">
+                <div class="wb-inspector-head">
+                  <div class="wb-inspector-title-wrap">
+                    <div class="wb-row">
+                      <span class="wb-badge wb-badge-info">市政道路</span>
+                      <span class="wb-badge wb-badge-ok">一级养护</span>
+                    </div>
+                    <div class="wb-inspector-title">中山大道东段（K0+000 – K4+280）</div>
+                    <div class="wb-xs wb-muted wb-mono">东城区 · 主干道一标 · RD-0412</div>
+                  </div>
+                  <button type="button" class="wb-btn wb-btn-ghost wb-btn-xs" id="btn-close-inspector">✕</button>
+                </div>
+
+                <div class="wb-inspector-body">
+                  <div class="wb-mini-kpi-grid is-2">
+                    <div class="wb-mini-kpi">
+                      <div class="wb-xs wb-muted">长度 / 面积</div>
+                      <div class="wb-mono wb-strong">4,280 m · 12.4万㎡</div>
+                    </div>
+                    <div class="wb-mini-kpi">
+                      <div class="wb-xs wb-muted">最新 PQI 评定</div>
+                      <div class="wb-row"><span class="wb-mono wb-strong">91.4</span><span class="wb-badge wb-badge-ok">优</span></div>
+                    </div>
+                  </div>
+
+                  <div class="wb-coord-bar wb-xs wb-mono">
+                    <span>GCJ-02: 114.06452, 22.54846</span>
+                    <span class="wb-badge wb-badge-ok">资料卡已入库</span>
+                  </div>
+
+                  <div class="wb-kv-groups">
+                    <div class="wb-kv-card">
+                      <div class="wb-kv-head">
+                        <span>基础工程参数</span>
+                        <span class="wb-xs wb-muted wb-mono">4 项</span>
+                      </div>
+                      <div class="wb-kv-list">
+                        <div class="wb-kv-row"><span class="wb-kv-k">路面结构</span><span class="wb-kv-v">沥青混凝土</span></div>
+                        <div class="wb-kv-row"><span class="wb-kv-k">设计车速</span><span class="wb-kv-v wb-mono">60 km/h</span></div>
+                        <div class="wb-kv-row"><span class="wb-kv-k">车道数量</span><span class="wb-kv-v wb-mono">双向 6 车道</span></div>
+                        <div class="wb-kv-row"><span class="wb-kv-k">养护单位</span><span class="wb-kv-v">城建养护集团</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="wb-inspector-foot">
+                  <button type="button" class="wb-btn wb-btn-primary wb-btn-sm wb-btn-block" data-trigger-drawer>打开完整健康档案与工单抽屉</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 4: Master-Detail Split & Tree Panel -->
+        <div class="wb-stack wb-hidden" data-panel="split">
+          <section class="wb-card wb-stack">
+            <div class="wb-card-head">
+              <div>
+                <div class="wb-strong">主从双栏（.wb-split）：数据字典 / 表结构浏览器</div>
+                <div class="wb-xs wb-muted">左侧 280px 可滚动列表（带左侧品牌高亮边条）+ 右侧详情与字段表</div>
+              </div>
+            </div>
+            <div class="wb-split">
+              <div class="wb-split-list" data-split-group>
+                <button type="button" class="wb-split-item is-selected">
+                  <span class="wb-mono wb-strong">repair_orders</span>
+                  <span class="wb-xs wb-muted">小修/抢修工单主表 · 42 字段</span>
+                </button>
+                <button type="button" class="wb-split-item">
+                  <span class="wb-mono wb-strong">facility_assets</span>
+                  <span class="wb-xs wb-muted">市政设施台账 · 36 字段</span>
+                </button>
+                <button type="button" class="wb-split-item">
+                  <span class="wb-mono wb-strong">pricing_items</span>
+                  <span class="wb-xs wb-muted">合同单价细目清单 · 24 字段</span>
+                </button>
+                <button type="button" class="wb-split-item">
+                  <span class="wb-mono wb-strong">sync_baselines</span>
+                  <span class="wb-xs wb-muted">源站完备度摸底基准 · 18 字段</span>
+                </button>
+              </div>
+              <div class="wb-split-main">
+                <div class="wb-kv-card">
+                  <div class="wb-kv-head">
+                    <span class="wb-mono">repair_orders</span>
+                    <span class="wb-badge wb-badge-ok">48,920 行</span>
+                  </div>
+                  <div class="wb-kv-list">
+                    <div class="wb-kv-row"><span class="wb-kv-k">写入来源接口</span><span class="wb-kv-v wb-mono">GET /api/minor/page · /api/rush/page</span></div>
+                    <div class="wb-kv-row"><span class="wb-kv-k">主键与唯一约束</span><span class="wb-kv-v wb-mono">PRIMARY (id), UNIQUE (order_code)</span></div>
+                  </div>
+                </div>
+                <div class="wb-inline-panel">
+                  <div class="wb-xs wb-muted">行内展开面板（.wb-inline-panel）：可用于账号登录、参数试调或表索引说明。</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="wb-card wb-stack">
+            <div class="wb-card-head">
+              <div>
+                <div class="wb-strong">窄树形目录 + 清单表（.wb-split.is-narrow + .wb-tree-panel）</div>
+                <div class="wb-xs wb-muted">适合合同清单章节树、文档目录或分类配置</div>
+              </div>
+            </div>
+            <div class="wb-split is-narrow">
+              <div class="wb-tree-panel" data-tree-group>
+                <div class="wb-xs wb-strong">章节目录</div>
+                <div class="wb-tree-list">
+                  <button type="button" class="wb-tree-btn is-active"><span class="wb-tree-title">全部细目</span><span class="wb-mono wb-xs">312</span></button>
+                  <button type="button" class="wb-tree-btn"><span class="wb-tree-title">第 1 章 道路工程</span><span class="wb-mono wb-xs">148</span></button>
+                  <button type="button" class="wb-tree-btn is-child"><span class="wb-tree-title">1.1 沥青路面铣刨与摊铺</span><span class="wb-mono wb-xs">64</span></button>
+                  <button type="button" class="wb-tree-btn is-child"><span class="wb-tree-title">1.2 人行道及路缘石</span><span class="wb-mono wb-xs">84</span></button>
+                  <button type="button" class="wb-tree-btn"><span class="wb-tree-title">第 2 章 桥涵隧道</span><span class="wb-mono wb-xs">96</span></button>
+                </div>
+              </div>
+              <div class="wb-split-main">
+                <div class="wb-table-wrap">
+                  <table class="wb-table">
+                    <thead>
+                      <tr><th>编码</th><th>细目名称与特征</th><th>单位</th><th>基准单价</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="wb-mono wb-strong">010101</td>
+                        <td>
+                          <div class="wb-strong">细粒式沥青混凝土 AC-13C（4cm）</div>
+                          <div class="wb-xs wb-subtle wb-clamp-2">含清扫基层、喷洒粘层油、机械摊铺及双钢轮压实，符合市政道路养护技术规范。</div>
+                        </td>
+                        <td><span class="wb-badge wb-badge-subtle">㎡</span></td>
+                        <td class="wb-mono wb-text-brand wb-strong">¥ 68.50</td>
+                      </tr>
+                      <tr>
+                        <td class="wb-mono wb-strong">010204</td>
+                        <td>
+                          <div class="wb-strong">花岗岩路缘石更换（15×30×100cm）</div>
+                          <div class="wb-xs wb-subtle wb-clamp-2">含旧缘石拆除、C15 混凝土垫层靠背浇筑及勾缝。</div>
+                        </td>
+                        <td><span class="wb-badge wb-badge-subtle">m</span></td>
+                        <td class="wb-mono wb-text-brand wb-strong">¥ 124.00</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 5: Media Wall, File List, Trend & Version Cards -->
+        <div class="wb-stack wb-hidden" data-panel="media">
+          <section class="wb-card wb-stack">
+            <div class="wb-card-head">
+              <div>
+                <div class="wb-strong">实景照片墙（.wb-media-grid）与趋势胶囊（.wb-trend-strip）</div>
+                <div class="wb-xs wb-muted">5 → 3 → 2 列响应式自适应，固定 4/3 比例裁切</div>
+              </div>
+            </div>
+            <div class="wb-trend-strip">
+              <button type="button" class="wb-trend-pill is-active"><span class="wb-xs wb-muted">2026 年度</span><span class="wb-mono wb-strong">1,284 张</span></button>
+              <button type="button" class="wb-trend-pill"><span class="wb-xs wb-muted">2025 年度</span><span class="wb-mono wb-strong">2,910 张</span></button>
+              <button type="button" class="wb-trend-pill"><span class="wb-xs wb-muted">2024 年度</span><span class="wb-mono wb-strong">2,430 张</span></button>
+            </div>
+            <div class="wb-media-grid">
+              <div class="wb-media-card">
+                <div class="wb-media-thumb wb-mono wb-xs wb-muted">施工前 · 4:3</div>
+                <div class="wb-media-meta">
+                  <button type="button" class="wb-media-link wb-xs wb-strong">中山大道东段病害点位</button>
+                  <span class="wb-badge wb-badge-ok">已落盘</span>
+                </div>
+              </div>
+              <div class="wb-media-card">
+                <div class="wb-media-thumb wb-mono wb-xs wb-muted">施工中 · 4:3</div>
+                <div class="wb-media-meta">
+                  <button type="button" class="wb-media-link wb-xs wb-strong">铣刨与透层油喷洒</button>
+                  <span class="wb-badge wb-badge-ok">已落盘</span>
+                </div>
+              </div>
+              <div class="wb-media-card">
+                <div class="wb-media-thumb wb-mono wb-xs wb-muted">完工后 · 4:3</div>
+                <div class="wb-media-meta">
+                  <button type="button" class="wb-media-link wb-xs wb-strong">沥青压实与标线恢复</button>
+                  <span class="wb-badge wb-badge-info">部分缓存</span>
+                </div>
+              </div>
+              <div class="wb-media-card">
+                <div class="wb-media-thumb wb-mono wb-xs wb-muted">桥梁实景 · 4:3</div>
+                <div class="wb-media-meta">
+                  <button type="button" class="wb-media-link wb-xs wb-strong">东环立交 3 号伸缩缝</button>
+                  <span class="wb-badge wb-badge-subtle">未缓存</span>
+                </div>
+              </div>
+              <div class="wb-media-card">
+                <div class="wb-media-thumb wb-mono wb-xs wb-muted">边坡监测 · 4:3</div>
+                <div class="wb-media-meta">
+                  <button type="button" class="wb-media-link wb-xs wb-strong">南山挡墙排水孔巡检</button>
+                  <span class="wb-badge wb-badge-ok">已落盘</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="wb-grid-2">
+            <section class="wb-card wb-stack">
+              <div class="wb-strong">附件文件列表（.wb-file-list）</div>
+              <div class="wb-file-list">
+                <a class="wb-file-item" href="#file1">
+                  <span>📎</span><span class="wb-file-name">2026年东城区道路养护主合同正文.pdf</span><span class="wb-xs wb-mono wb-muted">4.2 MB</span>
+                </a>
+                <a class="wb-file-item" href="#file2">
+                  <span>📎</span><span class="wb-file-name">竣工验收工程量核定单_XX-2026-0412.xlsx</span><span class="wb-xs wb-mono wb-muted">612 KB</span>
+                </a>
+                <a class="wb-file-item" href="#file3">
+                  <span>📎</span><span class="wb-file-name">桥梁定期检测技术评定报告.pdf</span><span class="wb-xs wb-mono wb-muted">11.8 MB</span>
+                </a>
+              </div>
+              <div class="wb-empty-box">
+                <div class="wb-empty-title">虚线空态引导框（.wb-empty-box）</div>
+                <div class="wb-xs">当某分区尚未同步任何数据时，用于给出清晰的一键动作引导。</div>
+                <button type="button" class="wb-btn wb-btn-xs wb-btn-primary">立即同步</button>
+              </div>
+            </section>
+
+            <section class="wb-card wb-stack">
+              <div class="wb-strong">版本模板对比卡与嵌套子项（.wb-version-grid）</div>
+              <div class="wb-version-grid">
+                <div class="wb-version-card is-selected">
+                  <div class="wb-row wb-between">
+                    <span class="wb-strong">2025 市级标准清单</span>
+                    <span class="wb-badge wb-badge-info">共享模板</span>
+                  </div>
+                  <div class="wb-xs wb-muted wb-mono">312 项细目 · 覆盖 18 份合同</div>
+                  <div class="wb-sublist">
+                    <div class="wb-sublist-row">
+                      <div class="wb-sublist-top"><span class="wb-xs wb-strong wb-truncate">东城主干道一标</span><span class="wb-mono wb-xs wb-text-brand">-6.20%</span></div>
+                    </div>
+                    <div class="wb-sublist-row">
+                      <div class="wb-sublist-top"><span class="wb-xs wb-strong wb-truncate">西城片区综合二标</span><span class="wb-mono wb-xs wb-text-brand">-5.85%</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="wb-version-card">
+                  <div class="wb-row wb-between">
+                    <span class="wb-strong">2024 独立特例清单</span>
+                    <span class="wb-badge wb-badge-warn">特例独立</span>
+                  </div>
+                  <div class="wb-xs wb-muted wb-mono">145 项细目 · 含 12 项专属增项</div>
+                  <div class="wb-sublist">
+                    <div class="wb-sublist-row">
+                      <div class="wb-sublist-top"><span class="wb-xs wb-strong wb-truncate">港务区隧道专项标</span><span class="wb-mono wb-xs">-4.50%</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- VIEW 6: Full-Height Terminal & Embedded Document Frame -->
+        <div class="wb-stack wb-hidden" data-panel="tools">
+          <section class="wb-card">
+            <div class="wb-card-head">
+              <div>
+                <div class="wb-strong">全高实时终端（.wb-term-body.is-full）</div>
+                <div class="wb-xs wb-muted">亮/暗主题均保持高对比深色终端风格，支持空态提示与结束分割线</div>
+              </div>
+              <div class="wb-actions">
+                <span class="wb-badge wb-badge-ok"><span class="wb-dot-sm is-ok"></span>已连接</span>
+                <button type="button" class="wb-btn wb-btn-xs" id="btn-append-log">追加一行日志</button>
+              </div>
+            </div>
+            <div class="wb-term">
+              <div class="wb-term-bar">
+                <span class="wb-term-dots"><i class="is-r"></i><i class="is-y"></i><i class="is-g"></i></span>
+                <span class="wb-term-title">SSE · /api/stream/logs</span>
+                <span class="wb-dot is-ok is-pulse"></span>
+              </div>
+              <pre class="wb-term-body is-full" id="term-output">[19:50:11] boot @wgq/workbench-ui v0.2.0
+[19:50:12] loaded tokens.css + workbench.css + layouts.css + components.css
+[19:50:13] sync worker started (concurrency=4, checkpoint=resume)
+[19:50:15] synced 128 records -> sqlite ok (312ms)<div class="wb-term-done">════ 任务运行结束 ════</div></pre>
+            </div>
+          </section>
+
+          <section class="wb-card">
+            <div class="wb-card-head">
+              <div>
+                <div class="wb-strong">内嵌文档容器（.wb-frame-wrap + .wb-frame）</div>
+                <div class="wb-xs wb-muted">适合 Swagger OpenAPI / 外部报表 iframe，暗色模式支持 .wb-frame.is-dark 智能反色</div>
+              </div>
+            </div>
+            <div class="wb-frame-wrap">
+              <div class="wb-center wb-muted wb-xs" style="min-height: 180px; display:flex; align-items:center; justify-content:center;">
+                &lt;iframe class="wb-frame" src="/api/docs"&gt;&lt;/iframe&gt; 占位示意（自动跟随容器圆角与视口高度）
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 7: Topbar Shell & Centered Focused Page -->
+        <div class="wb-stack wb-hidden" data-panel="standalone">
+          <section class="wb-card wb-stack">
+            <div class="wb-strong">形态 A：顶栏居中控制台（.wb-shell + .wb-header + .wb-main）</div>
+            <div class="demo-preview-box">
+              <div class="wb-shell">
+                <header class="wb-header">
+                  <div class="wb-header-inner">
+                    <div class="wb-brand">
+                      <span class="wb-brand-mark">A</span>
+                      <div><div class="wb-brand-title">轻量单页控制台</div><div class="wb-brand-sub">适合 Go 单二进制 / DSH 插件</div></div>
+                    </div>
+                    <div class="wb-seg-tabs">
+                      <button type="button" class="wb-seg-tab is-active">运行状态</button>
+                      <button type="button" class="wb-seg-tab">规则列表</button>
+                      <button type="button" class="wb-seg-tab">系统设置</button>
+                    </div>
+                  </div>
+                </header>
+                <main class="wb-main">
+                  <div class="wb-hero-grid">
+                    <div class="wb-hero-card"><div class="wb-hero-label">节点</div><div class="wb-hero-val wb-mono">12</div></div>
+                    <div class="wb-hero-card"><div class="wb-hero-label">在线</div><div class="wb-hero-val wb-mono wb-text-ok">12</div></div>
+                    <div class="wb-hero-card"><div class="wb-hero-label">吞吐</div><div class="wb-hero-val wb-mono">42 MB/s</div></div>
+                    <div class="wb-hero-card"><div class="wb-hero-label">延迟</div><div class="wb-hero-val wb-mono">18 ms</div></div>
+                  </div>
+                </main>
+              </div>
+            </div>
+          </section>
+
+          <section class="wb-card wb-stack">
+            <div class="wb-strong">形态 B：居中聚焦页（.wb-center-page + .wb-center-card，用于登录 / 初始化向导）</div>
+            <div class="demo-preview-box">
+              <div class="wb-center-page">
+                <div class="wb-center-card">
+                  <div class="wb-center-head">
+                    <span class="wb-center-mark">W</span>
+                    <div class="wb-strong">连接工作台账号</div>
+                    <div class="wb-xs wb-muted">输入源站凭证以初始化本地同步工作空间</div>
+                  </div>
+                  <div class="wb-field">
+                    <label class="wb-label">服务地址</label>
+                    <input class="wb-input wb-mono" value="https://api.example.internal" />
+                  </div>
+                  <div class="wb-field">
+                    <label class="wb-label">访问令牌</label>
+                    <input class="wb-input wb-mono" type="password" value="••••••••••••" />
+                  </div>
+                  <button type="button" class="wb-btn wb-btn-primary wb-btn-block">登录并进入工作台</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 纯 CSS 居中弹窗（移动端自动退化为底部抽屉 Bottom Sheet） -->
+  <div class="wb-modal-mask wb-hidden" id="demo-modal">
+    <div class="wb-modal" role="dialog" aria-modal="true" aria-label="同步任务配置">
+      <div class="wb-modal-head">
+        <div>
+          <div class="wb-strong">同步任务配置弹窗（.wb-modal）</div>
+          <div class="wb-xs wb-muted">PC 端毛玻璃居中弹窗 → 手机端自动变为 Bottom Sheet + 安全区</div>
+        </div>
+        <button type="button" class="wb-btn wb-btn-ghost wb-btn-xs" data-close-modal>✕</button>
+      </div>
+      <div class="wb-modal-body">
+        <div class="wb-field">
+          <label class="wb-label">同步范围</label>
+          <select class="wb-select">
+            <option>仅补齐缺口（推荐）</option>
+            <option>强制刷新全部历史记录</option>
+          </select>
+        </div>
+        <div class="wb-modal-foot">
+          <button type="button" class="wb-btn" data-close-modal>取消</button>
+          <button type="button" class="wb-btn wb-btn-primary" data-close-modal>开始执行</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 纯 CSS 右侧滑出抽屉（.wb-drawer-mask + .wb-drawer） -->
+  <div class="wb-drawer-mask wb-hidden" id="demo-drawer">
+    <div class="wb-drawer is-lg" role="dialog" aria-modal="true" aria-label="工单详情抽屉">
+      <div class="wb-drawer-head">
+        <div class="wb-row">
+          <span class="wb-strong">纯 CSS 侧滑详情抽屉（.wb-drawer.is-lg）</span>
+          <span class="wb-badge wb-badge-ok">零依赖</span>
+        </div>
+        <button type="button" class="wb-btn wb-btn-ghost wb-btn-xs" data-close-drawer>✕</button>
+      </div>
+      <div class="wb-drawer-body">
+        <div class="wb-mini-kpi-grid">
+          <div class="wb-mini-kpi"><span class="wb-xs wb-muted">申报金额</span><strong class="wb-mono">¥ 19.80 万</strong></div>
+          <div class="wb-mini-kpi"><span class="wb-xs wb-muted">审定金额</span><strong class="wb-mono wb-text-brand">¥ 18.42 万</strong></div>
+          <div class="wb-mini-kpi"><span class="wb-xs wb-muted">核减率</span><strong class="wb-mono wb-text-ok">-6.97%</strong></div>
+          <div class="wb-mini-kpi"><span class="wb-xs wb-muted">附件数量</span><strong class="wb-mono">8 份</strong></div>
+        </div>
+        <div class="wb-detail-block">
+          <div class="wb-strong wb-xs">现场处置说明（.wb-detail-block）</div>
+          <div class="wb-xs wb-muted">该抽屉组件无需 Ant Design 或任何 JS 框架，支持 is-sm / 默认 / is-lg / is-wide 四档宽度，手机端自动铺满并保留底部安全区。</div>
+        </div>
+        <div class="wb-kv-card">
+          <div class="wb-kv-head"><span>实体摘要信息</span><span class="wb-xs wb-muted wb-mono">3 项</span></div>
+          <div class="wb-kv-list">
+            <div class="wb-kv-row"><span class="wb-kv-k">工单编号</span><span class="wb-kv-v wb-mono">XX-2026-0412</span></div>
+            <div class="wb-kv-row"><span class="wb-kv-k">所属标段</span><span class="wb-kv-v">东城区 · 主干道一标</span></div>
+            <div class="wb-kv-row"><span class="wb-kv-k">落盘状态</span><span class="wb-kv-v wb-text-ok">全部附件与原图已本地持久化</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="wb-drawer-foot">
+        <button type="button" class="wb-btn" data-close-drawer>关闭</button>
+        <button type="button" class="wb-btn wb-btn-primary" data-close-drawer>确认归档</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 浮动提示 -->
+  <div class="wb-toast wb-hidden" id="demo-toast">
+    <span class="wb-dot is-ok"></span>
+    <span id="demo-toast-msg">操作已完成</span>
+  </div>
+
+  <script>
+    (function () {
+      const META = {
+        overview: ['侧栏壳与核心元素', '展示左侧可折叠导航、复合作用域栏、4 格总览、按钮/徽章/进度横幅与浮层', false],
+        workbench: ['多维筛选与吸顶详情', '6 列统计瓦片 + 横向胶囊条 + 4 列对象卡片 + 吸顶多页签详情工作台', false],
+        canvas: ['全幅画布 / GIS 检视', '锁定 100dvh 视口：紧凑控制条 + 左侧图层/黑点栏 + 自适应画布 + 右侧悬浮检视器', true],
+        split: ['主从双栏与目录树', '左侧固定宽滚动列表 / 层级章节树 + 右侧详情与细目表，窄屏自动塌陷', false],
+        media: ['媒体墙 / 附件 / 版本', '5 列 4:3 照片墙、附件列表、虚线空态框与版本模板对比卡片', false],
+        tools: ['终端日志与内嵌文档', '视口自适应全高深色终端与内嵌 iframe 文档容器', false],
+        standalone: ['顶栏壳与聚焦登录页', '轻量顶栏居中布局（DSH / 单页）与居中聚焦单卡页（登录 / 初始化）', false],
+      };
+
+      const sidebar = document.getElementById('sidebar');
+      const mask = document.getElementById('sidebar-mask');
+      const contentWrap = document.getElementById('content-wrap');
+      const topbarInner = document.getElementById('topbar-inner');
+      const mainArea = document.getElementById('main-area');
+      const pageTitle = document.getElementById('page-title');
+      const pageDesc = document.getElementById('page-desc');
+
+      function switchView(view) {
+        const [title, desc, full] = META[view] || META.overview;
+        pageTitle.textContent = title;
+        pageDesc.textContent = desc;
+        contentWrap.classList.toggle('is-fullwidth', full);
+        topbarInner.classList.toggle('is-fullwidth', full);
+        mainArea.classList.toggle('is-fullwidth', full);
+        document.querySelectorAll('[data-panel]').forEach(el => {
+          el.classList.toggle('wb-hidden', el.dataset.panel !== view);
+        });
+        document.querySelectorAll('.wb-nav-item[data-view]').forEach(el => {
+          el.classList.toggle('is-active', el.dataset.view === view);
+        });
+        sidebar.classList.remove('is-open');
+        mask.classList.add('wb-hidden');
+      }
+
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+      document.querySelectorAll('[data-view-link]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView(link.dataset.viewLink);
+        });
+      });
+
+      document.getElementById('btn-collapse').addEventListener('click', () => {
+        sidebar.classList.toggle('is-collapsed');
+      });
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        sidebar.classList.add('is-open');
+        mask.classList.remove('wb-hidden');
+      });
+      mask.addEventListener('click', () => {
+        sidebar.classList.remove('is-open');
+        mask.classList.add('wb-hidden');
+      });
+
+      // Theme & density toggle
+      const themeBtn = document.getElementById('btn-theme');
+      const isDark = () => {
+        const cur = document.documentElement.dataset.theme;
+        if (cur === 'dark' || cur === 'light') return cur === 'dark';
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      };
+      const syncThemeBtn = () => { themeBtn.textContent = isDark() ? '浅色' : '深色'; };
+      syncThemeBtn();
+      themeBtn.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('wb_showcase_theme', next); } catch {}
+        syncThemeBtn();
+      });
+
+      const densityBtn = document.getElementById('btn-density');
+      const syncDensityBtn = () => {
+        densityBtn.textContent = document.documentElement.dataset.density === 'compact' ? '舒适' : '紧凑';
+      };
+      syncDensityBtn();
+      densityBtn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.density === 'compact' ? 'comfortable' : 'compact';
+        document.documentElement.dataset.density = next;
+        try { localStorage.setItem('wb_showcase_density', next); } catch {}
+        syncDensityBtn();
+      });
+
+      // Modal, Drawer, Toast
+      const modal = document.getElementById('demo-modal');
+      const drawer = document.getElementById('demo-drawer');
+      const toast = document.getElementById('demo-toast');
+      let toastTimer = null;
+      const showToast = (msg) => {
+        document.getElementById('demo-toast-msg').textContent = msg;
+        toast.classList.remove('wb-hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('wb-hidden'), 2400);
+      };
+
+      document.getElementById('btn-open-modal').addEventListener('click', () => modal.classList.remove('wb-hidden'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('wb-hidden'); });
+      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => modal.classList.add('wb-hidden')));
+
+      const openDrawer = () => drawer.classList.remove('wb-hidden');
+      document.getElementById('btn-open-drawer').addEventListener('click', openDrawer);
+      document.getElementById('btn-scope-drawer').addEventListener('click', openDrawer);
+      document.querySelectorAll('[data-trigger-drawer]').forEach(b => b.addEventListener('click', openDrawer));
+      drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.classList.add('wb-hidden'); });
+      document.querySelectorAll('[data-close-drawer]').forEach(b => b.addEventListener('click', () => drawer.classList.add('wb-hidden')));
+
+      document.getElementById('btn-toast').addEventListener('click', () => showToast('已切换到 @wgq/workbench-ui v0.2 全形态演示'));
+
+      // Interactive mini controls & tabs
+      document.querySelectorAll('[data-switch]').forEach(sw => {
+        sw.addEventListener('click', () => {
+          const on = sw.classList.toggle('is-on');
+          sw.setAttribute('aria-checked', String(on));
+        });
+      });
+      document.querySelectorAll('.wb-mini-seg-btn, .wb-seg-tab, .wb-subtab, .wb-filter-pill, .wb-trend-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.parentElement.querySelectorAll('.is-active').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+        });
+      });
+      document.querySelectorAll('[data-selectable-group] .wb-tile, [data-rank-group] .wb-rank-item, [data-tree-group] .wb-tree-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.parentElement.querySelectorAll('.is-active').forEach(x => x.classList.remove('is-active'));
+          btn.classList.add('is-active');
+        });
+      });
+      document.querySelectorAll('[data-pill-group] .wb-pill-btn, [data-entity-group] .wb-entity-card, [data-split-group] .wb-split-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.parentElement.querySelectorAll('.is-selected').forEach(x => x.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+        });
+      });
+      document.querySelectorAll('[data-toggle-chips] .wb-toggle-chip').forEach(chip => {
+        chip.addEventListener('click', () => chip.classList.toggle('is-active'));
+      });
+
+      // Keep --wb-header-h synced with live header height for sticky subtabs
+      const headerEl = document.querySelector('#content-wrap > .wb-header');
+      const syncHeaderH = () => {
+        if (!headerEl) return;
+        const h = Math.round(headerEl.getBoundingClientRect().height);
+        if (h > 0) document.documentElement.style.setProperty('--wb-header-h', h + 'px');
+      };
+      syncHeaderH();
+      if (typeof ResizeObserver !== 'undefined' && headerEl) {
+        new ResizeObserver(syncHeaderH).observe(headerEl);
+      }
+      window.addEventListener('resize', syncHeaderH, { passive: true });
+
+      // Escape key closes open overlays & mobile sidebar
+      window.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        modal.classList.add('wb-hidden');
+        drawer.classList.add('wb-hidden');
+        sidebar.classList.remove('is-open');
+        mask.classList.add('wb-hidden');
+      });
+
+      // Canvas toggles & terminal log append
+      const canvasSide = document.getElementById('canvas-sidebar');
+      const canvasInspector = document.getElementById('canvas-inspector');
+      const canvasEmpty = document.getElementById('canvas-empty-card');
+      document.getElementById('btn-toggle-canvas-side').addEventListener('click', () => canvasSide.classList.toggle('wb-hidden'));
+      document.getElementById('btn-toggle-inspector').addEventListener('click', () => canvasInspector.classList.toggle('wb-hidden'));
+      document.getElementById('btn-close-inspector').addEventListener('click', () => canvasInspector.classList.add('wb-hidden'));
+      document.getElementById('btn-toggle-empty-banner').addEventListener('click', () => canvasEmpty.classList.toggle('wb-hidden'));
+
+      let logSeq = 1;
+      document.getElementById('btn-append-log').addEventListener('click', () => {
+        const pre = document.getElementById('term-output');
+        const line = document.createTextNode(`\n[19:52:0${logSeq++}] heartbeat ok · active workers=4 · queue=0`);
+        pre.insertBefore(line, pre.querySelector('.wb-term-done'));
+        pre.scrollTop = pre.scrollHeight;
+      });
+    })();
+  </script>
+</body>
+</html>

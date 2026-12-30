@@ -1,0 +1,1329 @@
+/* @wgq/workbench-ui · Extended Workbench Components
+ * Requires tokens.css and workbench.css to be loaded before this stylesheet.
+ *
+ * Reusable design elements distilled from multi-domain data workbenches:
+ * - Composite Topbar Scope Switcher & Mini Segmented Toggle
+ * - Selectable Stat Tile Grid & Entity Card Grid
+ * - Pill Filter Strip, Trend Pills, Stat Pills & Filter Summary Bar
+ * - Interactive Status Badges, Progress Banner, Progress Bar & Status Matrix
+ * - Mini KPI Grid, Detail Blocks, Key-Value Group Cards & Inline Expand Panel
+ * - Media Photo Wall & Attachment File List
+ * - Ranked Hotspot List, Legend Swatches, Layer Toggle Chips & Version Sublists
+ */
+
+/* ==================== 1. Composite Scope / Context Bar ==================== */
+.wb-scope-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px 3px 5px;
+  border: 1px solid var(--wb-border-1);
+  border-radius: var(--wb-radius-md);
+  background: var(--wb-surface-2);
+  min-width: 0;
+  max-width: 100%;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.wb-scope-bar:hover,
+.wb-scope-bar:focus-within {
+  border-color: var(--wb-brand);
+  background: var(--wb-surface-1);
+}
+
+.wb-mini-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px;
+  border-radius: var(--wb-radius-sm);
+  background: var(--wb-surface-1);
+  border: 1px solid var(--wb-border-1);
+  flex-shrink: 0;
+}
+
+.wb-mini-seg-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--wb-text-2);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 3px 7px;
+  border-radius: calc(var(--wb-radius-sm) - 1px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.wb-mini-seg-btn:hover {
+  color: var(--wb-text-1);
+}
+
+.wb-mini-seg-btn.is-active {
+  background: var(--wb-brand-soft);
+  color: var(--wb-brand);
+  font-weight: 600;
+}
+
+.wb-scope-icon {
+  color: var(--wb-brand);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.wb-scope-icon.is-muted {
+  color: var(--wb-text-2);
+}
+
+.wb-scope-sep {
+  color: var(--wb-text-3);
+  font-size: 12px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.wb-scope-select {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--wb-text-1);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 6px;
+  border-radius: var(--wb-radius-xs);
+  outline: none;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.wb-scope-select:hover,
+.wb-scope-select:focus {
+  background: var(--wb-hover);
+}
+
+.wb-scope-action {
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+/* ==================== 2. Selectable Stat Tile Grid ==================== */
+.wb-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wb-tile-grid.is-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wb-tile {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: var(--wb-radius-md);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-bg);
+  color: var(--wb-text-1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.wb-tile:hover {
+  border-color: var(--wb-border-2);
+  background: var(--wb-hover);
+}
+
+.wb-tile.is-active {
+  border-color: var(--wb-brand);
+  background: var(--wb-brand-soft);
+}
+
+.wb-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wb-tile-sub {
+  font-size: 11.5px;
+  color: var(--wb-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== 3. Selectable Entity Card Grid ==================== */
+.wb-entity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wb-entity-grid.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wb-entity-card {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: var(--wb-radius-md);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-bg);
+  color: var(--wb-text-1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.wb-entity-card:hover {
+  border-color: var(--wb-border-2);
+  background: var(--wb-hover);
+}
+
+.wb-entity-card.is-selected {
+  border-color: var(--wb-brand);
+  background: var(--wb-brand-soft);
+}
+
+.wb-entity-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wb-entity-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--wb-text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-entity-meta {
+  font-size: 12px;
+  color: var(--wb-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-entity-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--wb-border-1);
+  font-size: 11.5px;
+  color: var(--wb-text-2);
+}
+
+/* ==================== 4. Pill Strip, Trend Pills, Stat Pills & Filter Bar ==================== */
+.wb-pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wb-pill-btn {
+  appearance: none;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--wb-border-1);
+  border-radius: var(--wb-radius-sm);
+  background: var(--wb-surface-2);
+  color: var(--wb-text-1);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.wb-pill-btn:hover {
+  border-color: var(--wb-brand);
+  background: var(--wb-surface-1);
+}
+
+.wb-pill-btn.is-selected {
+  border-color: var(--wb-brand);
+  background: var(--wb-brand-soft);
+  color: var(--wb-brand);
+  font-weight: 600;
+}
+
+.wb-pill-btn.is-dim {
+  opacity: 0.62;
+}
+
+.wb-trend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wb-trend-pill {
+  appearance: none;
+  font: inherit;
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-surface-2);
+  color: var(--wb-text-1);
+  border-radius: var(--wb-radius-md);
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.wb-trend-pill:hover {
+  border-color: var(--wb-brand);
+  background: var(--wb-hover);
+}
+
+.wb-trend-pill.is-active {
+  border-color: var(--wb-brand);
+  background: var(--wb-brand-soft);
+  color: var(--wb-brand);
+}
+
+.wb-stat-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.wb-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--wb-radius-sm);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-surface-2);
+  font-size: 12px;
+  color: var(--wb-text-2);
+}
+
+.wb-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 8px 12px;
+  border-radius: var(--wb-radius-sm);
+  background: var(--wb-surface-2);
+  border: 1px solid var(--wb-border-1);
+}
+
+/* ==================== 5. Interactive Badges, Progress Banner & Status Matrix ==================== */
+.wb-badge-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 550;
+  gap: 4px;
+  cursor: pointer;
+  transition: opacity 0.14s ease, border-color 0.14s ease;
+}
+
+.wb-badge-btn:hover {
+  opacity: 0.92;
+  border-color: var(--wb-border-2);
+}
+
+.wb-badge-detail {
+  opacity: 0.9;
+  font-weight: 600;
+}
+
+.wb-progress-banner {
+  border: 1px solid var(--wb-brand);
+  border-radius: var(--wb-radius-lg);
+  padding: 13px 15px;
+  background: var(--wb-brand-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--wb-radius-full);
+  background: var(--wb-surface-2);
+  overflow: hidden;
+}
+
+.wb-progress.is-thin {
+  height: 4px;
+}
+
+.wb-progress-fill {
+  height: 100%;
+  border-radius: var(--wb-radius-full);
+  background: var(--wb-brand);
+  transition: width 0.25s ease;
+}
+
+.wb-progress-fill.is-ok { background: var(--wb-ok); }
+.wb-progress-fill.is-warn { background: var(--wb-warn); }
+.wb-progress-fill.is-err { background: var(--wb-err); }
+
+.wb-progress-log {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-status-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+  font-size: 11.5px;
+}
+
+.wb-status-matrix-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.wb-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 18px;
+  text-align: center;
+  border: 1px dashed var(--wb-border-2);
+  border-radius: var(--wb-radius-md);
+  background: var(--wb-surface-2);
+  color: var(--wb-text-2);
+}
+
+.wb-empty-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--wb-text-1);
+}
+
+/* ==================== 6. Mini KPIs, Detail Blocks & KV Group Cards ==================== */
+.wb-mini-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wb-mini-kpi-grid.is-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wb-mini-kpi {
+  padding: 9px 11px;
+  border-radius: var(--wb-radius-md);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.wb-detail-block {
+  padding: 12px 14px;
+  border-radius: var(--wb-radius-md);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-kv-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wb-kv-card {
+  border: 1px solid var(--wb-border-1);
+  border-radius: var(--wb-radius-md);
+  background: var(--wb-surface-1);
+  overflow: hidden;
+}
+
+.wb-kv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--wb-surface-2);
+  border-bottom: 1px solid var(--wb-border-1);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wb-text-1);
+}
+
+.wb-kv-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-kv-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--wb-border-1);
+  font-size: 12px;
+}
+
+.wb-kv-row:last-child {
+  border-bottom: 0;
+}
+
+.wb-kv-k {
+  color: var(--wb-text-2);
+  flex-shrink: 0;
+  max-width: 46%;
+}
+
+.wb-kv-v {
+  color: var(--wb-text-1);
+  text-align: right;
+  word-break: break-all;
+}
+
+.wb-coord-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--wb-radius-sm);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-surface-2);
+  color: var(--wb-text-2);
+}
+
+.wb-inline-panel {
+  padding: 14px 16px;
+  background: var(--wb-bg);
+  border-top: 1px solid var(--wb-border-1);
+}
+
+/* ==================== 7. Media Photo Wall & File List ==================== */
+.wb-media-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wb-media-grid.is-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wb-media-grid.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wb-media-card {
+  border: 1px solid var(--wb-border-1);
+  border-radius: var(--wb-radius-md);
+  background: var(--wb-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-media-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--wb-surface-2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wb-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wb-media-meta {
+  padding: 7px 9px;
+  border-top: 1px solid var(--wb-border-1);
+  background: var(--wb-surface-1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wb-media-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: var(--wb-text-1);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-media-link:hover {
+  color: var(--wb-brand);
+  text-decoration: underline;
+}
+
+.wb-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wb-file-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--wb-radius-sm);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-surface-1);
+  color: var(--wb-text-1);
+  text-decoration: none;
+  font-size: 12.5px;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.wb-file-item:hover {
+  border-color: var(--wb-brand);
+  background: var(--wb-hover);
+  color: var(--wb-brand);
+}
+
+.wb-file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================== 8. Rank List, Legend & Layer Chips ==================== */
+.wb-rank-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wb-rank-item {
+  width: 100%;
+  appearance: none;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--wb-radius-sm);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-surface-1);
+  color: var(--wb-text-1);
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.wb-rank-item:hover {
+  border-color: var(--wb-brand);
+  background: var(--wb-hover);
+}
+
+.wb-rank-item.is-active {
+  border-color: var(--wb-brand);
+  background: var(--wb-brand-soft);
+}
+
+.wb-rank-num {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--wb-radius-full);
+  background: var(--wb-surface-2);
+  border: 1px solid var(--wb-border-1);
+  color: var(--wb-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wb-rank-item.is-active .wb-rank-num {
+  background: var(--wb-brand);
+  border-color: var(--wb-brand);
+  color: var(--wb-btn-primary-fg);
+}
+
+.wb-rank-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.wb-rank-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wb-text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+  padding: 6px 8px;
+  border-radius: var(--wb-radius-sm);
+  background: var(--wb-surface-2);
+  border: 1px solid var(--wb-border-1);
+}
+
+.wb-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--wb-text-2);
+  font-size: 11.5px;
+}
+
+.wb-swatch-line {
+  display: inline-block;
+  width: 14px;
+  height: 3.5px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: var(--wb-brand);
+}
+
+.wb-swatch-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--wb-radius-full);
+  flex-shrink: 0;
+  background: var(--wb-brand);
+}
+
+.wb-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.wb-toggle-chip {
+  appearance: none;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: var(--wb-radius-sm);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-surface-2);
+  color: var(--wb-text-2);
+  cursor: pointer;
+  font-size: 11.5px;
+  opacity: 0.58;
+  transition: border-color 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.wb-toggle-chip.is-active {
+  opacity: 1;
+  background: var(--wb-surface-1);
+  border-color: var(--wb-border-2);
+  color: var(--wb-text-1);
+}
+
+.wb-toggle-chip:hover {
+  border-color: var(--wb-brand);
+}
+
+.wb-toggle-chip-name {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================== 9. Version / Template Cards & Nested Sublist ==================== */
+.wb-version-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wb-version-card {
+  border: 1px solid var(--wb-border-1);
+  border-radius: var(--wb-radius-md);
+  background: var(--wb-surface-2);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-version-card.is-selected {
+  border-color: var(--wb-brand);
+  background: var(--wb-brand-soft);
+}
+
+.wb-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-top: 6px;
+  border-top: 1px dashed var(--wb-border-1);
+}
+
+.wb-sublist-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: var(--wb-radius-sm);
+  background: var(--wb-card-bg);
+  border: 1px solid var(--wb-border-1);
+}
+
+.wb-sublist-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ==================== 10. Skeleton Loading ==================== */
+@keyframes wb-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.wb-skeleton {
+  display: block;
+  border-radius: var(--wb-radius-sm);
+  background: var(--wb-surface-2);
+  background-image: linear-gradient(
+    90deg,
+    var(--wb-surface-2) 25%,
+    var(--wb-surface-3) 50%,
+    var(--wb-surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: wb-shimmer 1.5s ease-in-out infinite;
+}
+
+.wb-skeleton-line {
+  height: 12px;
+  width: 100%;
+}
+
+.wb-skeleton-line.is-sm { height: 9px; }
+.wb-skeleton-line.is-lg { height: 18px; }
+.wb-skeleton-line.is-short { width: 38%; }
+.wb-skeleton-line.is-half { width: 58%; }
+
+.wb-skeleton-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--wb-radius-full);
+  flex-shrink: 0;
+}
+
+.wb-skeleton-card {
+  border: 1px solid var(--wb-border-1);
+  border-radius: var(--wb-radius-md);
+  padding: 12px 14px;
+  background: var(--wb-surface-1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==================== 11. Timeline & Process Steps ==================== */
+.wb-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-timeline-item {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.wb-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.wb-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  bottom: 0;
+  width: 1px;
+  background: var(--wb-border-2);
+}
+
+.wb-timeline-item:last-child::before {
+  display: none;
+}
+
+.wb-timeline-dot {
+  width: 11px;
+  height: 11px;
+  margin-top: 3px;
+  border-radius: var(--wb-radius-full);
+  background: var(--wb-brand);
+  border: 2px solid var(--wb-surface-1);
+  box-shadow: 0 0 0 1px var(--wb-border-2);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.wb-timeline-dot.is-ok { background: var(--wb-ok); }
+.wb-timeline-dot.is-warn { background: var(--wb-warn); }
+.wb-timeline-dot.is-err { background: var(--wb-err); }
+.wb-timeline-dot.is-subtle { background: var(--wb-text-3); }
+
+.wb-timeline-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wb-timeline-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--wb-text-1);
+}
+
+.wb-timeline-time {
+  font-size: 11px;
+  color: var(--wb-text-3);
+}
+
+.wb-timeline-desc {
+  font-size: 12px;
+  color: var(--wb-text-2);
+}
+
+.wb-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wb-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--wb-text-2);
+}
+
+.wb-step::after {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--wb-border-2);
+  margin-left: 2px;
+}
+
+.wb-step:last-child::after {
+  display: none;
+}
+
+.wb-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--wb-radius-full);
+  border: 1px solid var(--wb-border-2);
+  background: var(--wb-surface-2);
+  color: var(--wb-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wb-step.is-active {
+  color: var(--wb-text-1);
+  font-weight: 600;
+}
+
+.wb-step.is-active .wb-step-num {
+  background: var(--wb-brand);
+  border-color: var(--wb-brand);
+  color: var(--wb-btn-primary-fg);
+}
+
+.wb-step.is-done {
+  color: var(--wb-text-1);
+}
+
+.wb-step.is-done .wb-step-num {
+  background: var(--wb-ok-soft);
+  border-color: var(--wb-ok);
+  color: var(--wb-ok);
+}
+
+.wb-step.is-done::after {
+  background: var(--wb-ok);
+}
+
+/* ==================== 12. Pure CSS Collapse (<details>) ==================== */
+.wb-collapse {
+  border: 1px solid var(--wb-border-1);
+  border-radius: var(--wb-radius-md);
+  background: var(--wb-surface-1);
+  overflow: hidden;
+}
+
+.wb-collapse-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--wb-text-1);
+  background: var(--wb-surface-2);
+  user-select: none;
+  transition: background 0.14s ease;
+}
+
+.wb-collapse-summary::-webkit-details-marker {
+  display: none;
+}
+
+.wb-collapse-summary::after {
+  content: "▸";
+  font-size: 12px;
+  color: var(--wb-text-3);
+  transition: transform 0.16s ease;
+}
+
+.wb-collapse[open] > .wb-collapse-summary::after {
+  transform: rotate(90deg);
+}
+
+.wb-collapse-summary:hover {
+  background: var(--wb-hover);
+}
+
+.wb-collapse-body {
+  padding: 12px 13px;
+  border-top: 1px solid var(--wb-border-1);
+}
+
+/* ==================== 13. Pagination, Breadcrumb, Divider & Input Group ==================== */
+.wb-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+
+.wb-pager-info {
+  font-size: 12px;
+  color: var(--wb-text-2);
+}
+
+.wb-pager-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.wb-pager-btn {
+  appearance: none;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--wb-radius-xs);
+  border: 1px solid var(--wb-border-1);
+  background: var(--wb-surface-1);
+  color: var(--wb-text-1);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.wb-pager-btn:hover:not(:disabled) {
+  border-color: var(--wb-brand);
+  background: var(--wb-hover);
+}
+
+.wb-pager-btn.is-active {
+  border-color: var(--wb-brand);
+  background: var(--wb-brand-soft);
+  color: var(--wb-brand);
+  font-weight: 600;
+}
+
+.wb-pager-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.wb-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--wb-text-2);
+}
+
+.wb-breadcrumb-item {
+  color: var(--wb-text-2);
+  text-decoration: none;
+  transition: color 0.12s ease;
+}
+
+a.wb-breadcrumb-item:hover {
+  color: var(--wb-brand);
+}
+
+.wb-breadcrumb-item.is-current {
+  color: var(--wb-text-1);
+  font-weight: 600;
+}
+
+.wb-breadcrumb-sep {
+  color: var(--wb-text-3);
+  user-select: none;
+}
+
+.wb-divider {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  margin: 8px 0;
+  background: var(--wb-border-1);
+}
+
+.wb-divider.is-dashed {
+  background: transparent;
+  border-top: 1px dashed var(--wb-border-2);
+}
+
+.wb-input-group {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--wb-border-2);
+  border-radius: var(--wb-radius-sm);
+  background: var(--wb-input-bg);
+  overflow: hidden;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.wb-input-group:focus-within {
+  border-color: var(--wb-brand);
+  box-shadow: 0 0 0 var(--wb-focus-width) var(--wb-focus-ring);
+}
+
+.wb-input-addon {
+  padding: 0 9px;
+  color: var(--wb-text-3);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.wb-input-group .wb-input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-left: 4px;
+  padding-right: 8px;
+}
+
+.wb-input-group .wb-input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Keyboard Focus Ring */
+.wb-mini-seg-btn:focus-visible,
+.wb-tile:focus-visible,
+.wb-entity-card:focus-visible,
+.wb-pill-btn:focus-visible,
+.wb-trend-pill:focus-visible,
+.wb-badge-btn:focus-visible,
+.wb-rank-item:focus-visible,
+.wb-toggle-chip:focus-visible,
+.wb-file-item:focus-visible,
+.wb-collapse-summary:focus-visible,
+.wb-pager-btn:focus-visible {
+  outline: var(--wb-focus-width) solid var(--wb-focus-ring);
+  outline-offset: 1px;
+}
+
+/* ==================== Responsive Breakpoints ==================== */
+@media (max-width: 1040px) {
+  .wb-version-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .wb-scope-bar {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .wb-tile-grid,
+  .wb-tile-grid.is-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wb-entity-grid,
+  .wb-entity-grid.is-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wb-mini-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wb-media-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wb-media-grid.is-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .wb-scope-bar {
+    padding: 4px 6px;
+  }
+
+  .wb-tile-grid,
+  .wb-tile-grid.is-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wb-entity-grid,
+  .wb-entity-grid.is-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .wb-media-grid,
+  .wb-media-grid.is-4,
+  .wb-media-grid.is-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wb-status-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) and (pointer: coarse) {
+  .wb-scope-select,
+  .wb-input-group .wb-input {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-skeleton {
+    animation: none !important;
+    background-image: none;
+  }
+
+  .wb-collapse-summary::after,
+  .wb-progress-fill,
+  .wb-tile,
+  .wb-entity-card,
+  .wb-pill-btn,
+  .wb-trend-pill,
+  .wb-rank-item,
+  .wb-toggle-chip,
+  .wb-pager-btn {
+    transition: none !important;
+  }
+}
