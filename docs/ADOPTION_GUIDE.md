@@ -73,28 +73,22 @@ observeStickyOffsets({
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("my_app_theme"),n=localStorage.getItem("my_app_density");if(t==="light"||t==="dark")d.dataset.theme=t;if(n==="compact"||n==="comfortable")d.dataset.density=n;}catch(e){}})();</script>
 ```
 
-### 3. 接入机械检查
+### 3. 一键接入硬性机械检查（零手动清单、零规则文案）
 
-在项目根目录新建 `.workbench-ui.json`：
+直接运行一键初始化命令（自动生成 6 行 glob 配置、挂载 `lint:ui` / `test` 与可选 Git `pre-commit` 门禁）：
 
-```json
-{
-  "tokens": ["node_modules/@wgq/workbench-ui/tokens.css"],
-  "css": ["src/styles/app.css"],
-  "markup": ["src/index.html", "src/App.tsx"],
-  "prefix": "my-",
-  "strictColors": true
-}
+```bash
+npx workbench-ui-init --prefix my- --hook
 ```
 
-在 `package.json` 中挂载：
+生成的 `.workbench-ui.json` 自动使用 Glob 扫描（无需每加页面手动登记）：
 
 ```json
 {
-  "scripts": {
-    "lint:ui": "workbench-ui-lint",
-    "test": "npm run lint:ui && node --test"
-  }
+  "css": ["src/**/*.css"],
+  "markup": ["index.html", "src/**/*.{tsx,jsx,html}"],
+  "prefix": "my-",
+  "strictColors": true
 }
 ```
 
@@ -203,14 +197,15 @@ fi
 | `css/balanced-braces` | `error` | 花括号严格闭合（忽略注释与字符串） |
 | `css/dual-theme-or-dsh-tokens` | `error` | 必须支持明暗双主题或使用 `--wb-*` / `--dsw-alias-*` |
 | `css/color-mix-fallback` | `error` | 每条 `color-mix()` 前必须紧跟同名降级色声明 |
-| `css/no-undefined-wb-tokens` | `error` | 校验所有 `var(--wb-*)` 引用均在 Token 文件中已定义（防止拼写笔误） |
+| `css/no-undefined-wb-tokens` | `error` | 校验所有 `var(--wb-*)` 引用均在 Token 文件中已定义（自动提示最接近的可用 Token） |
+| `css/no-raw-colors` | `warn` (`--strict-colors` 升 `error`) | 业务选择器禁止硬编码 `#hex`/`rgb()`（自动提示对应的 `--wb-*` Token；`:root`、终端区、`color-mix` 降级行及 `/* wb-lint-ignore */` 例外） |
+| `markup/no-inline-raw-colors` | `warn` (`--strict-colors` 升 `error`) | 禁止在 HTML/JSX/TSX 的内联 `style` 属性里写死 `#hex`/`rgb()` 色值 |
 | `css/mobile-breakpoint` | `error` | 必须包含 `max-width <= 680px` 移动端断点（导入 `workbench.css` / `layouts.css` / `all.css` 自动满足） |
 | `css/mobile-modal-bottom-sheet` | `error` | 存在弹窗时必须包含手机端 `align-items: flex-end` 与 `safe-area-inset-bottom` |
 | `css/mobile-drawer-safe-area` | `error` | 存在侧滑抽屉时必须包含手机端 `safe-area-inset-bottom` 适配 |
 | `css/mobile-input-zoom-guard` | `error` | 存在输入框时必须包含 `pointer: coarse` 下 `font-size: 16px` 防缩放规则 |
 | `css/table-mobile-scroll` | `error` | 存在表格时必须包含 `overflow-x: auto` 容器与表头 `white-space: nowrap` |
 | `css/no-undefined-prefixed-classes` | `error` | 配置 `--prefix` 时，HTML/JS 引用到的所有前缀类名必须在 CSS 中定义 |
-| `css/no-raw-colors` | `warn` (`--strict-colors` 升 `error`) | 业务选择器禁止硬编码 `#hex`/`rgb()`（`:root`、终端区、`color-mix` 降级行及 `/* wb-lint-ignore */` 例外） |
 
 ### 单行豁免写法
 

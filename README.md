@@ -21,7 +21,7 @@
 - **`adapters/antd.css`**：可选 Ant Design v5/v6 → `--wb-*` 视觉与吸顶表格桥接（零运行时依赖）。
 - **`lib/theme.js` / `lib/sticky.js` / `lib/shell.js`（均含官方 `.d.ts` 类型声明）**：零依赖明暗主题切换器、紧凑密度切换、深色模式防白屏闪烁（FOUC Guard）、侧栏/抽屉/弹窗/Toast 轻交互助手、`ResizeObserver` 吸顶高度测量助手。
 - **`preview/showcase.html`**：零构建交互式规范预览页（直接用浏览器打开即可体验全部 7 种页面形态、侧栏折叠、舒适/紧凑密度、明暗主题与全套元素）。
-- **`workbench-ui-lint` / `workbench-ui-sync`**：毫秒级机械检查 CLI（自动内置 `tokens.css` 校验未定义 `--wb-*` Token）与多模式同步工具（支持 `--all`、`--bundle`、`--antd`）。
+- **`workbench-ui-init` / `workbench-ui-lint` / `workbench-ui-sync`**：一键零规则文案解耦接入 CLI、原生支持 Glob 与 JSX 内联色检测 + 相似 Token 修复建议的毫秒级机械检查器、以及支持 `--all` / `--bundle` / `--antd` 的静态同步工具。
 
 ## 快速开始
 

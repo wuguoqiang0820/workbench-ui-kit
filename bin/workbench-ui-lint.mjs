@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { lintWorkbenchUI, loadConfigFile } from '../lib/lint.mjs';
+import { expandGlobs, lintWorkbenchUI, loadConfigFile } from '../lib/lint.mjs';
 
 function printHelp() {
   console.log(`Usage: workbench-ui-lint [options]
@@ -83,10 +83,10 @@ if (configPath) {
 }
 
 const merged = {
-  cssFiles: [...cfg.cssFiles, ...args.cssFiles.map(p => path.resolve(p))],
-  tokenFiles: [...cfg.tokenFiles, ...args.tokenFiles.map(p => path.resolve(p))],
-  inlineJsFiles: [...cfg.inlineJsFiles, ...args.inlineJsFiles.map(p => path.resolve(p))],
-  markupFiles: [...cfg.markupFiles, ...args.markupFiles.map(p => path.resolve(p))],
+  cssFiles: [...new Set([...cfg.cssFiles, ...expandGlobs(args.cssFiles)])],
+  tokenFiles: [...new Set([...cfg.tokenFiles, ...expandGlobs(args.tokenFiles)])],
+  inlineJsFiles: [...new Set([...cfg.inlineJsFiles, ...expandGlobs(args.inlineJsFiles)])],
+  markupFiles: [...new Set([...cfg.markupFiles, ...expandGlobs(args.markupFiles)])],
   prefix: args.prefix || cfg.prefix,
   ignoreClasses: [...cfg.ignoreClasses, ...args.ignoreClasses],
   strictColors: args.strictColors || cfg.strictColors,

@@ -23,6 +23,8 @@ export interface LintResult {
   issues: LintIssue[];
 }
 
+export function expandGlobs(patterns: string[] | null | undefined, baseDir?: string): string[];
+
 export function extractInlineCssFromJs(
   jsSource: string,
   fileLabel?: string,

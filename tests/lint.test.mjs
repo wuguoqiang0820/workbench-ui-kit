@@ -6,7 +6,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { lintWorkbenchUI } from '../lib/lint.mjs';
+import { expandGlobs, lintWorkbenchUI, loadConfigFile } from '../lib/lint.mjs';
 import { observeStickyOffsets } from '../lib/sticky.js';
 import {
   bindOverlay,
@@ -95,6 +95,105 @@ test('linter catches undefined --wb-* token references against tokens.css', () =
     assert.equal(res.issues.length, 1);
     assert.equal(res.issues[0].rule, 'css/no-undefined-wb-tokens');
     assert.match(res.issues[0].message, /--wb-r-md/);
+    assert.match(res.issues[0].message, /--wb-radius-md/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('linter catches inline raw colors in JSX/HTML style and suggests semantic tokens', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-inline-color-test-'));
+  try {
+    const cssPath = path.join(tmp, 'app.css');
+    const tsxPath = path.join(tmp, 'View.tsx');
+    const htmlPath = path.join(tmp, 'page.html');
+    fs.writeFileSync(cssPath, '@import "@wgq/workbench-ui/all.css";\n.app-ok { color: var(--wb-text-1); }\n');
+    fs.writeFileSync(tsxPath, `
+export function View({ dynamicColor }: { dynamicColor: string }) {
+  return (
+    <div style={{ color: '#2563eb', backgroundColor: dynamicColor }}>
+      <span style={{ color: 'var(--wb-ok)' }}>ok</span>
+      <span style={{ color: '#123456' /* wb-lint-ignore */ }}>ignored</span>
+    </div>
+  );
+}
+`);
+    fs.writeFileSync(htmlPath, `<div style="background: rgba(0, 0, 0, 0.5)">bad</div>\n`);
+
+    const res = lintWorkbenchUI({
+      cssFiles: [cssPath],
+      markupFiles: [tsxPath, htmlPath],
+      strictColors: true,
+    });
+    assert.equal(res.ok, false);
+    assert.equal(res.issues.length, 2, JSON.stringify(res.issues, null, 2));
+    assert.ok(res.issues.every(i => i.rule === 'markup/no-inline-raw-colors'));
+    assert.match(res.issues[0].message, /var\(--wb-brand\)/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('expandGlobs and loadConfigFile resolve nested ** and brace globs while skipping node_modules/dist', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-glob-test-'));
+  try {
+    fs.mkdirSync(path.join(tmp, 'src/domains/a'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, 'node_modules/pkg'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, 'index.html'), '<div class="my-a"></div>');
+    fs.writeFileSync(path.join(tmp, 'src/domains/a/Page.tsx'), '<div class="my-b"></div>');
+    fs.writeFileSync(path.join(tmp, 'src/app.css'), '@import "@wgq/workbench-ui/all.css";\n.my-a { color: var(--wb-text-1); }\n.my-b { color: var(--wb-brand); }\n');
+    fs.writeFileSync(path.join(tmp, 'node_modules/pkg/Bad.tsx'), '<div style={{ color: "#123456" }}></div>');
+    fs.writeFileSync(path.join(tmp, 'dist/out.html'), '<div class="my-ghost"></div>');
+    fs.writeFileSync(path.join(tmp, '.workbench-ui.json'), JSON.stringify({
+      css: ['src/**/*.css'],
+      markup: ['index.html', 'src/**/*.{tsx,html}'],
+      prefix: 'my-',
+      strictColors: true,
+    }));
+
+    const files = expandGlobs(['index.html', 'src/**/*.{tsx,html}'], tmp);
+    assert.equal(files.length, 2);
+
+    const cfg = loadConfigFile(path.join(tmp, '.workbench-ui.json'));
+    const res = lintWorkbenchUI(cfg);
+    assert.equal(res.ok, true, JSON.stringify(res.issues, null, 2));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('workbench-ui-init scaffolds minimal glob config, wires package.json, and installs git pre-commit hook', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-init-test-'));
+  try {
+    fs.mkdirSync(path.join(tmp, '.git/hooks'), { recursive: true });
+    fs.mkdirSync(path.join(tmp, 'src'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, 'index.html'), '<!doctype html>');
+    fs.writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({
+      name: 'demo-app',
+      dependencies: { antd: '^6.0.0' },
+      scripts: { test: 'vitest run' },
+    }, null, 2));
+
+    const out = execFileSync(
+      process.execPath,
+      [path.join(ROOT, 'bin/workbench-ui-init.mjs'), tmp, '--prefix', 'dm-', '--hook'],
+      { encoding: 'utf8' },
+    );
+    assert.match(out, /adapters\/antd\.css/);
+
+    const cfg = JSON.parse(fs.readFileSync(path.join(tmp, '.workbench-ui.json'), 'utf8'));
+    assert.deepEqual(cfg.css, ['src/**/*.css']);
+    assert.deepEqual(cfg.markup, ['index.html', 'src/**/*.{tsx,jsx,html}']);
+    assert.equal(cfg.prefix, 'dm-');
+    assert.equal(cfg.strictColors, true);
+
+    const pkg = JSON.parse(fs.readFileSync(path.join(tmp, 'package.json'), 'utf8'));
+    assert.equal(pkg.scripts['lint:ui'], 'workbench-ui-lint');
+    assert.equal(pkg.scripts.test, 'npm run lint:ui && vitest run');
+
+    const hook = fs.readFileSync(path.join(tmp, '.git/hooks/pre-commit'), 'utf8');
+    assert.match(hook, /workbench-ui-lint-gate/);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
