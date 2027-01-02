@@ -34,7 +34,7 @@ npm install --save-dev github:wuguoqiang0820/workbench-ui-kit
 
 ```css
 @import "@wgq/workbench-ui/all.css";
-/* 若同时使用 Ant Design v5/v6，追加可选视觉桥接： */
+/* 若同时使用 Ant Design v5/v6，追加可选视觉桥接（含 Portal Drawer/Modal、内部 Table 与 .wb-row-* 行状态）： */
 @import "@wgq/workbench-ui/adapters/antd.css";
 
 /* 项目自有业务样式，仅消费 --wb-* 变量 */
