@@ -18,7 +18,7 @@
   7. **居中聚焦页**（`.wb-center-page` + `.wb-center-card`，用于登录/向导）
 - **`components.css`**：扩展工作台设计元素（顶栏复合作用域条、6 列统计瓦片网格、4 列对象卡片网格、横向胶囊筛选条、趋势胶囊、筛选汇总条、可点击状态徽章、后台任务进度横幅与细进度条、状态完备度矩阵、迷你 KPI、键值属性分组卡、5 列 4:3 照片墙、附件文件列表、排名热点榜、图例色块、图层开关芯片、版本模板对比卡、骨架屏、时间线、步骤条、纯 CSS `<details>` 折叠面板、分页条、面包屑、带前后缀输入框）。
 - **`all.css`**：一行导入全量样式（`tokens.css` + `workbench.css` + `layouts.css` + `components.css`）。
-- **`adapters/antd.css`**：可选 Ant Design v5/v6 → `--wb-*` 视觉与吸顶表格桥接（零运行时依赖）。
+- **`adapters/antd.css`**：可选 Ant Design v5/v6 → `--wb-*` 视觉与吸顶表格桥接（原生覆盖 `document.body` Portal 弹层及内部表格与 `.wb-row-active`/`.wb-row-selected`/`.wb-row-clickable` 行状态，零运行时依赖、零 `!important`）。
 - **`lib/theme.js` / `lib/sticky.js` / `lib/shell.js`（均含官方 `.d.ts` 类型声明）**：零依赖明暗主题切换器、紧凑密度切换、深色模式防白屏闪烁（FOUC Guard）、侧栏/抽屉/弹窗/Toast 轻交互助手、`ResizeObserver` 吸顶高度测量助手。
 - **`preview/showcase.html`**：零构建交互式规范预览页（直接用浏览器打开即可体验全部 7 种页面形态、侧栏折叠、舒适/紧凑密度、明暗主题与全套元素）。
 - **`workbench-ui-init` / `workbench-ui-lint` / `workbench-ui-sync`**：一键零规则文案解耦接入 CLI、原生支持 Glob 与 JSX 内联色检测 + 相似 Token 修复建议的毫秒级机械检查器、以及支持 `--all` / `--bundle` / `--antd` 的静态同步工具。

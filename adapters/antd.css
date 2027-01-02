@@ -1,52 +1,77 @@
 /* @wgq/workbench-ui · Optional Ant Design v5/v6 Token Bridge
  * Load after @wgq/workbench-ui/all.css (or tokens.css + workbench.css).
- * Aligns Ant Design cards, sticky tables, segmented controls, drawers, and modals
- * with --wb-* Light/Dark and DSH host tokens without adding any runtime dependency.
+ * Aligns Ant Design cards, sticky tables, row states, segmented controls, and
+ * Portal-mounted drawers/modals (AntD v5 & v6) with --wb-* Light/Dark and DSH
+ * host tokens without adding any runtime dependency or forced specificity overrides.
  */
 
+/* ==================== Cards & Segmented (Inside .wb-shell) ==================== */
 .wb-shell .ant-card {
   background: var(--wb-card-bg);
   border-color: var(--wb-card-border);
   border-radius: var(--wb-radius-lg);
 }
 
-.wb-shell .ant-card-head {
+.wb-shell .ant-card .ant-card-head {
   border-bottom-color: var(--wb-border-1);
 }
 
-.wb-shell .ant-table-wrapper .ant-table {
+.wb-shell .ant-segmented {
+  background: var(--wb-surface-2);
+  border: 1px solid var(--wb-border-1);
+}
+
+/* ==================== Tables (.wb-shell + Portal Drawer / Modal) ==================== */
+.wb-shell .ant-table-wrapper .ant-table,
+.ant-drawer .ant-table-wrapper .ant-table,
+.ant-modal .ant-table-wrapper .ant-table {
   background: var(--wb-surface-1);
+  color: var(--wb-text-1);
   border-radius: var(--wb-radius-md);
 }
 
-.wb-shell .ant-table-wrapper .ant-table-content {
+.wb-shell .ant-table-wrapper .ant-table-content,
+.ant-drawer .ant-table-wrapper .ant-table-content,
+.ant-modal .ant-table-wrapper .ant-table-content {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.wb-shell .ant-table-wrapper .ant-table-sticky-holder {
+.wb-shell .ant-table-wrapper .ant-table-sticky-holder,
+.ant-drawer .ant-table-wrapper .ant-table-sticky-holder,
+.ant-modal .ant-table-wrapper .ant-table-sticky-holder {
   z-index: 12;
   background: var(--wb-surface-2);
   box-shadow: var(--wb-shadow-sm);
 }
 
-.wb-shell .ant-table-wrapper .ant-table-sticky-scroll {
+.wb-shell .ant-table-wrapper .ant-table-sticky-scroll,
+.ant-drawer .ant-table-wrapper .ant-table-sticky-scroll,
+.ant-modal .ant-table-wrapper .ant-table-sticky-scroll {
   z-index: 14;
   background: var(--wb-surface-1);
   border-top: 1px solid var(--wb-border-1);
 }
 
-.wb-shell .ant-table-wrapper .ant-table-sticky-scroll-bar {
+.wb-shell .ant-table-wrapper .ant-table-sticky-scroll-bar,
+.ant-drawer .ant-table-wrapper .ant-table-sticky-scroll-bar,
+.ant-modal .ant-table-wrapper .ant-table-sticky-scroll-bar {
   background: var(--wb-border-3);
   border-radius: var(--wb-radius-xs);
 }
 
 .wb-shell .ant-table-wrapper .ant-table-sticky-scroll-bar:hover,
-.wb-shell .ant-table-wrapper .ant-table-sticky-scroll-bar-active {
+.wb-shell .ant-table-wrapper .ant-table-sticky-scroll-bar-active,
+.ant-drawer .ant-table-wrapper .ant-table-sticky-scroll-bar:hover,
+.ant-drawer .ant-table-wrapper .ant-table-sticky-scroll-bar-active,
+.ant-modal .ant-table-wrapper .ant-table-sticky-scroll-bar:hover,
+.ant-modal .ant-table-wrapper .ant-table-sticky-scroll-bar-active {
   background: var(--wb-text-3);
 }
 
-.wb-shell .ant-table-wrapper .ant-table-thead > tr > th {
+.wb-shell .ant-table-wrapper .ant-table-thead > tr > th,
+.ant-drawer .ant-table-wrapper .ant-table-thead > tr > th,
+.ant-modal .ant-table-wrapper .ant-table-thead > tr > th {
   background: var(--wb-surface-2);
   color: var(--wb-text-2);
   font-size: 12px;
@@ -55,34 +80,104 @@
   border-bottom-color: var(--wb-border-1);
 }
 
-.wb-shell .ant-table-wrapper .ant-table-tbody > tr > td {
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr > td,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr > td,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr > td {
   border-bottom-color: var(--wb-border-1);
 }
 
-.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td {
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td,
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row > td.ant-table-cell-row-hover,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr.ant-table-row > td.ant-table-cell-row-hover,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr.ant-table-row > td.ant-table-cell-row-hover {
   background: var(--wb-hover);
 }
 
-.wb-shell .ant-segmented {
-  background: var(--wb-surface-2);
-  border: 1px solid var(--wb-border-1);
+/* Workbench table row state classes (.wb-row-active / .wb-row-selected / .wb-row-clickable) */
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-active > td,
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-active:hover > td,
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-active > td.ant-table-cell-row-hover,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-active > td,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-active:hover > td,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-active > td.ant-table-cell-row-hover,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-active > td,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-active:hover > td,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-active > td.ant-table-cell-row-hover {
+  background: var(--wb-ok-soft);
 }
 
-.wb-shell .ant-drawer-content,
-.wb-shell .ant-modal-content {
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-selected > td,
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-selected:hover > td,
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-selected > td.ant-table-cell-row-hover,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-selected > td,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-selected:hover > td,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-selected > td.ant-table-cell-row-hover,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-selected > td,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-selected:hover > td,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr.ant-table-row.wb-row-selected > td.ant-table-cell-row-hover {
+  background: var(--wb-brand-soft);
+}
+
+.wb-shell .ant-table-wrapper .ant-table-tbody > tr.wb-row-clickable,
+.ant-drawer .ant-table-wrapper .ant-table-tbody > tr.wb-row-clickable,
+.ant-modal .ant-table-wrapper .ant-table-tbody > tr.wb-row-clickable {
+  cursor: pointer;
+}
+
+/* ==================== Portal Overlays (AntD v5 & v6 Drawer / Modal) ====================
+ * AntD Drawer & Modal mount into document.body via React Portal (outside .wb-shell),
+ * and AntD v6 renamed .ant-drawer-content -> .ant-drawer-section and
+ * .ant-modal-content -> .ant-modal-container. Prefixing with `body` yields
+ * (0, 2, 1) specificity to beat AntD's runtime :where(.css-*) (0, 2, 0)
+ * rules cleanly without specificity hacks.
+ */
+body .ant-drawer .ant-drawer-content,
+body .ant-drawer .ant-drawer-section,
+body .ant-modal .ant-modal-content,
+body .ant-modal .ant-modal-container {
   background: var(--wb-surface-1);
   color: var(--wb-text-1);
 }
 
-.wb-shell .ant-drawer-header,
-.wb-shell .ant-modal-header {
+body .ant-drawer .ant-drawer-header,
+body .ant-modal .ant-modal-header {
   background: var(--wb-surface-1);
+  color: var(--wb-text-1);
   border-bottom-color: var(--wb-border-1);
 }
 
+body .ant-drawer .ant-drawer-title,
+body .ant-modal .ant-modal-title {
+  color: var(--wb-text-1);
+}
+
+body .ant-drawer .ant-drawer-footer,
+body .ant-modal .ant-modal-footer {
+  background: var(--wb-surface-1);
+  border-top-color: var(--wb-border-1);
+}
+
+body .ant-drawer .ant-drawer-close,
+body .ant-modal .ant-modal-close {
+  color: var(--wb-text-2);
+}
+
+body .ant-drawer .ant-drawer-close:hover,
+body .ant-modal .ant-modal-close:hover {
+  color: var(--wb-text-1);
+  background: var(--wb-hover);
+}
+
+/* ==================== Mobile Table Cell Padding (<= 640px) ==================== */
 @media (max-width: 640px) {
   .wb-shell .ant-table-wrapper .ant-table-thead > tr > th,
-  .wb-shell .ant-table-wrapper .ant-table-tbody > tr > td {
+  .wb-shell .ant-table-wrapper .ant-table-tbody > tr > td,
+  .ant-drawer .ant-table-wrapper .ant-table-thead > tr > th,
+  .ant-drawer .ant-table-wrapper .ant-table-tbody > tr > td,
+  .ant-modal .ant-table-wrapper .ant-table-thead > tr > th,
+  .ant-modal .ant-table-wrapper .ant-table-tbody > tr > td {
     padding: 8px 9px;
   }
 }
